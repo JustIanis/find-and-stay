@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#596b3c" />
+  <title>Find-and-Stay — Cozy Gaming Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f5f2e8;
+      --surface: #fffdf6;
+      --ink: #292d24;
+      --muted: #77786b;
+      --olive: #596b3c;
+      --olive-dark: #47562f;
+      --terracotta: #df795e;
+      --terracotta-dark: #c9654b;
+      --sand: #e8e2d0;
+      --sand-dark: #d6cfbc;
+      --gold: #d4a12a;
+      --shadow-sm: 0 4px 16px rgba(41, 45, 36, 0.05);
+      --shadow-md: 0 14px 32px rgba(41, 45, 36, 0.09);
+      --shadow-lg: 0 24px 60px rgba(41, 45, 36, 0.18);
+      --radius: 22px;
+      --radius-lg: 26px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body.reduced-motion, body.reduced-motion * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 242, 232, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .nav-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--olive);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(232, 226, 208, 0.65);
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .mobile-nav { display: none !important; }
+    }
+
+    .mobile-nav {
+      display: flex;
+      gap: 6px;
+      padding: 8px 18px;
+      border-top: 1px solid rgba(232, 226, 208, 0.8);
+      overflow-x: auto;
+    }
+
+    .mobile-nav a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      background: rgba(255, 253, 246, 0.6);
+      border: 1px solid var(--sand);
+    }
+
+    /* ================= BUTTONS & BADGES ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--olive); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--olive-dark); }
+    .btn-accent { background: var(--terracotta); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-accent:hover { background: var(--terracotta-dark); }
+    .btn-gold { background: linear-gradient(135deg, #e2b43b, #c58b18); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-soft { background: var(--bg); color: var(--ink); border-color: var(--sand); }
+    .btn-soft:hover { border-color: var(--olive); }
+    .btn-sm { padding: 8px 13px; font-size: 0.82rem; border-radius: 11px; }
+    .btn-block { width: 100%; }
+
+    .nav-auth-btn { padding: 8px 14px; border-radius: 13px; font-size: 0.86rem; }
+
+    .avatar-chip {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .avatar-chip.golden-frame,
+    .profile-avatar.golden-frame,
+    .player-avatar.golden-frame {
+      box-shadow: 0 0 0 2px #fffdf6, 0 0 0 4px var(--gold);
+    }
+
+    .vip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fdf1cb, #f5d882);
+      color: #6b4c06;
+      border: 1px solid #e1be5b;
+    }
+
+    /* ================= SECTIONS & HERO ================= */
+    main { flex: 1; }
+    section { padding: 34px 0; }
+    .hero { padding-top: 38px; padding-bottom: 20px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 34px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 44px 48px;
+      }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--olive);
+      margin-bottom: 14px;
+    }
+
+    .pill-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--terracotta); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--olive); }
+
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 620px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+    @media (min-width: 900px) { .hero-stats { width: 320px; flex-shrink: 0; } }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--olive); line-height: 1.1; }
+    .stat-num.coral { color: var(--terracotta); }
+    .stat-label { font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 820px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
+
+    .catalog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .catalog-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 310px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--sand);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .search-input:focus { outline: none; border-color: var(--olive); }
+
+    /* ================= FILTER TABS ================= */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--sand);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .tab-pill:hover { border-color: var(--olive); }
+    .tab-pill.active { background: var(--olive); border-color: var(--olive); color: #fff; }
+
+    /* ================= GRIDS & CARDS ================= */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 640px) { .games-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .games-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 640px) { .store-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .store-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 640px) { .downloads-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .downloads-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .price-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .price-tag.free { background: rgba(89, 107, 60, 0.14); color: var(--olive); }
+    .price-tag.pro { background: rgba(223, 121, 94, 0.16); color: var(--terracotta-dark); }
+
+    .app-runner-box {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note-list { display: grid; gap: 8px; max-height: 210px; overflow-y: auto; }
+    .note-item {
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .gym-log-item {
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--sand-dark); }
+
+    .game-card { cursor: pointer; }
+    .game-card:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
+
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(89, 107, 60, 0.12);
+      color: var(--olive);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--olive); margin-bottom: 5px; }
+    .card h3 { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .card-foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(232, 226, 208, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .price { font-size: 1.65rem; font-weight: 800; margin: 12px 0; }
+    .price span { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+
+    .card-list { list-style: none; margin: 12px 0 18px; display: grid; gap: 6px; font-size: 0.86rem; }
+
+    .featured-card { border: 2px solid var(--gold); position: relative; }
+    .featured-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e2b43b, #c58b18);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= RANKINGS PANEL ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) { .panel { padding: 32px 34px; } }
+
+    .empty-rankings {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg);
+      border: 1px dashed var(--sand-dark);
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+    .empty-rankings h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .empty-rankings p { color: var(--muted); font-size: 0.9rem; max-width: 520px; margin: 0 auto 16px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.9rem; }
+    thead th {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--sand);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    tbody td { padding: 13px 10px; border-bottom: 1px solid rgba(232, 226, 208, 0.7); vertical-align: middle; }
+    tbody tr.is-me { background: rgba(245, 242, 232, 0.92); font-weight: 700; }
+
+    .player-cell { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .player-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      border: 1px solid var(--sand);
+    }
+
+    /* ================= INSTALL BANNER ================= */
+    .install-box {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .install-box { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .security-note {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .security-note strong { color: var(--ink); }
+
+    /* ================= MODALS ================= */
+    .game-page,
+    .app-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(41, 45, 36, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow-y: auto;
+      padding: 20px 14px;
+      animation: fadeIn 0.18s ease-out;
+    }
+    .game-page.active,
+    .app-modal.active { display: flex; align-items: flex-start; justify-content: center; }
+
+    .game-page-inner,
+    .app-modal-inner {
+      width: 100%;
+      max-width: 860px;
+      margin: 18px auto;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 24px 20px;
+      border-radius: 25px;
+      border: 1px solid var(--sand);
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.22s ease-out;
+    }
+    .app-modal-inner.narrow { max-width: 560px; }
+
+    @media (min-width: 640px) {
+      .game-page-inner,
+      .app-modal-inner { margin: 34px auto; padding: 32px 36px; }
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .icon-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--sand);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-close:hover { background: var(--sand); }
+
+    .game-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 18px; }
+    .hud-pill {
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .hud-pill span { color: var(--olive); }
+
+    .game-stage {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ================= MINI-GAME STYLES ================= */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(56px, 84px));
+      gap: 10px;
+      justify-content: center;
+    }
+    .memory-card {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      border: 2px solid var(--sand-dark);
+      background: var(--olive);
+      color: #fff;
+      font-size: 1.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .memory-card.flipped, .memory-card.matched { background: var(--surface); color: var(--ink); border-color: var(--olive); }
+    .memory-card.matched { background: #e9f0dd; }
+
+    .forest-grid { display: grid; grid-template-columns: repeat(7, minmax(36px, 50px)); gap: 6px; justify-content: center; }
+    .forest-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: #e7eed8;
+      border: 1px solid #d4dec0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      user-select: none;
+    }
+    .forest-cell.wall { background: #d6cfbc; border-color: #c2b9a2; }
+    .forest-cell.exit { background: #faf0c8; border-color: #e5b84b; }
+
+    .dpad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; justify-content: center; }
+    .dpad button { height: 42px; border-radius: 11px; border: 1px solid var(--sand-dark); background: var(--surface); font-weight: 700; cursor: pointer; }
+
+    .game-canvas {
+      width: 100%;
+      max-width: 520px;
+      height: 300px;
+      border-radius: 16px;
+      border: 2px solid var(--sand-dark);
+      display: block;
+      touch-action: none;
+    }
+
+    .scramble-word {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--olive);
+      background: var(--surface);
+      border: 1px solid var(--sand);
+      padding: 14px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .fire-btn {
+      width: 128px;
+      height: 128px;
+      border-radius: 999px;
+      border: 4px solid #f4cbbd;
+      background: radial-gradient(circle at center, #fff2d6, #f5c299);
+      font-size: 3.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(223, 121, 94, 0.25);
+    }
+    .fire-btn:active { transform: scale(0.92); }
+    .upgrade-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 10px; width: 100%; max-width: 540px; }
+    @media (min-width: 560px) { .upgrade-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(66px, 88px));
+      gap: 8px;
+      justify-content: center;
+    }
+    .slide-tile {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 2px solid var(--sand-dark);
+      background: var(--surface);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--olive);
+      cursor: pointer;
+    }
+    .slide-tile.empty { background: transparent; border-color: transparent; cursor: default; }
+
+    .color-swatch {
+      width: 150px;
+      height: 92px;
+      border-radius: 20px;
+      border: 3px solid var(--surface);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+    .color-choices { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* ================= FORMS & SETTINGS ================= */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--sand);
+      background: rgba(245, 242, 232, 0.65);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px rgba(89, 107, 60, 0.16);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* ================= CHECKOUT WIZARD ================= */
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .wizard-step-pill {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--sand);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .wizard-step-pill.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+    .wizard-step-pill.done {
+      background: #e9f0dd;
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    .demo-warning-banner {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fdf4e2;
+      border: 1px solid #e7cf98;
+      color: #6b4c06;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .card-preview {
+      border-radius: 18px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #292d24 0%, #596b3c 100%);
+      color: #fffdf6;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .card-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+    .card-preview-num {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .card-preview-bot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; }
+    .summary-row.total {
+      padding-top: 8px;
+      border-top: 1px solid var(--sand-dark);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--olive);
+    }
+
+    .processing-box {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .proc-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .proc-line.active { color: var(--ink); }
+    .proc-line.done { color: var(--olive); }
+
+    .receipt-box {
+      background: var(--bg);
+      border: 1px solid var(--sand-dark);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .form-error { color: var(--terracotta-dark); font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; display: none; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      margin-bottom: 18px;
+    }
+    .segmented button { padding: 9px; border-radius: 10px; border: none; background: transparent; font-weight: 700; font-size: 0.86rem; color: var(--muted); cursor: pointer; }
+    .segmented button.active { background: var(--olive); color: #fff; }
+
+    .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .avatar-option {
+      aspect-ratio: 1;
+      border-radius: 999px;
+      border: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+    .avatar-option.selected { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--olive); }
+
+    .hidden { display: none !important; }
+
+    footer { border-top: 1px solid var(--sand); background: rgba(245, 242, 232, 0.7); padding: 24px 0; margin-top: 28px; }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10000;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>Find-and-Stay</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#games">Games</a>
+        <a href="#rankings">Rankings</a>
+        <a href="#store">Shop</a>
+        <a href="#downloads">Apps</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="navSettingsBtn" class="btn btn-soft btn-sm hidden">⚙️ Settings</button>
+        <button type="button" id="navAuthBtn" class="btn btn-primary nav-auth-btn">Sign In / Sign Up</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav">
+      <a href="#games">Games</a>
+      <a href="#rankings">Rankings</a>
+      <a href="#store">Shop</a>
+      <a href="#downloads">Apps</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="pill-badge">
+              <span class="pill-dot"></span>
+              12 Playable Games • Real Player Rankings
+            </div>
+            <h1>Welcome to <span>Find-and-Stay</span>.</h1>
+            <p>
+              Play 12 interactive mini-games, unlock Premium Titles &amp; VIP badges, customize your account settings, download standalone app bundles, and compete on a strictly non-bot leaderboard made only of real accounts.
+            </p>
+            <div class="hero-actions">
+              <a href="#games" class="btn btn-primary">Browse 12 Games</a>
+              <button type="button" id="heroAuthBtn" class="btn btn-accent">Create Free Account</button>
+              <a href="#store" class="btn btn-gold">👑 Premium Title &amp; Shop</a>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">12</div>
+              <div class="stat-label">Playable Games</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num coral" id="heroRealPlayersCount">0</div>
+              <div class="stat-label">Real Accounts</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">5</div>
+              <div class="stat-label">App Bundles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAMES CATALOG (12 GAMES) ================= -->
+    <section id="games">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Game Library (12 Games)</h2>
+            <p>Click any game to launch its full-screen modal, earn coins, and record your high score.</p>
+          </div>
+          <input type="search" id="gameSearch" class="search-input" placeholder="Search games (e.g. maze, tile, sky)..." aria-label="Search games" />
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-bar" role="tablist" aria-label="Filter games">
+            <button type="button" class="tab-pill active" data-game-filter="all">All (12)</button>
+            <button type="button" class="tab-pill" data-game-filter="puzzle">Puzzle</button>
+            <button type="button" class="tab-pill" data-game-filter="adventure">Adventure</button>
+            <button type="button" class="tab-pill" data-game-filter="arcade">Arcade</button>
+            <button type="button" class="tab-pill" data-game-filter="cozy">Word / Idle</button>
+          </div>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <article class="card game-card" tabindex="0" role="button" data-category="puzzle" data-game="mindGardenPage" data-title="Mind Garden">
+            <div>
+              <div class="card-top"><div class="icon-box">🧩</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Puzzle • Memory</div>
+              <h3>Mind Garden</h3>
+              <p>Match all 8 botanical pairs across a 4×4 board with move and time tracking.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Mind Garden">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="adventure" data-game="forestQuestPage" data-title="Forest Quest">
+            <div>
+              <div class="card-top"><div class="icon-box">🌳</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Adventure • Grid</div>
+              <h3>Forest Quest</h3>
+              <p>Collect golden acorns, dodge boulders, and reach the cabin across forest levels.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Forest Quest">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="arcade" data-game="cosmicRunPage" data-title="Cosmic Run">
+            <div>
+              <div class="card-top"><div class="icon-box">🚀</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Arcade • Space</div>
+              <h3>Cosmic Run</h3>
+              <p>Pilot your ship (or unlocked 🛸 UFO), dodge asteroids, and collect stars.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Cosmic Run">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="cozy" data-game="wordScramblePage" data-title="Cozy Word Scramble">
+            <div>
+              <div class="card-top"><div class="icon-box">🔤</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Word • Timed</div>
+              <h3>Cozy Word Scramble</h3>
+              <p>Unscramble nature words before the timer runs out and build your streak.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Cozy Word Scramble">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="arcade" data-game="pondCatchPage" data-title="Pond Catch">
+            <div>
+              <div class="card-top"><div class="icon-box">🪷</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Arcade • Reflex</div>
+              <h3>Pond Catch</h3>
+              <p>Catch fish and lotus petals in your basket while avoiding sinking rocks.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Pond Catch">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="cozy" data-game="campfirePage" data-title="Campfire Clicker">
+            <div>
+              <div class="card-top"><div class="icon-box">🔥</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Idle • Cozy</div>
+              <h3>Campfire Clicker</h3>
+              <p>Stoke the fire, buy upgrades, and cash out warmth for coins &amp; points.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Campfire Clicker">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="puzzle" data-game="memoryGrovePage" data-title="Memory Grove">
+            <div>
+              <div class="card-top"><div class="icon-box">sequence</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Puzzle • Recall</div>
+              <h3>Memory Grove</h3>
+              <p>Watch the glowing grove sequence and repeat it from memory to level up.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Memory Grove">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="puzzle" data-game="tileSlidePage" data-title="Tile Slide">
+            <div>
+              <div class="card-top"><div class="icon-box">🔢</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Puzzle • Classic</div>
+              <h3>Tile Slide</h3>
+              <p>Slide numbered tiles 1–8 into order on a 3×3 board in as few moves as possible.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Tile Slide">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="arcade" data-game="numberDashPage" data-title="Number Dash">
+            <div>
+              <div class="card-top"><div class="icon-box">⚡</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Arcade • Math</div>
+              <h3>Number Dash</h3>
+              <p>Solve rapid cozy arithmetic rounds before the 25-second clock expires.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Number Dash">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="puzzle" data-game="colorMatchPage" data-title="Color Match">
+            <div>
+              <div class="card-top"><div class="icon-box">🎨</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Puzzle • Stroop</div>
+              <h3>Color Match</h3>
+              <p>Pick the ink color of the swatch—not the tricky word—for bonus streaks.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Color Match">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="adventure" data-game="lanternMazePage" data-title="Lantern Maze">
+            <div>
+              <div class="card-top"><div class="icon-box">🏮</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Adventure • Maze</div>
+              <h3>Lantern Maze</h3>
+              <p>Guide your lantern through a twilight hedge maze to reach the sanctuary gate.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Lantern Maze">Best: —</span><span>Play →</span></div>
+          </article>
+
+          <article class="card game-card" tabindex="0" role="button" data-category="arcade" data-game="skyHopPage" data-title="Sky Hop">
+            <div>
+              <div class="card-top"><div class="icon-box">☁️</div><span class="status-tag">Playable</span></div>
+              <div class="card-kicker">Arcade • Timing</div>
+              <h3>Sky Hop</h3>
+              <p>Time your hops across drifting clouds and avoid storm gusts to rack up points.</p>
+            </div>
+            <div class="card-foot"><span data-best-for="Sky Hop">Best: —</span><span>Play →</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REAL NON-BOT RANKINGS ================= -->
+    <section id="rankings">
+      <div class="container">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <div>
+              <h2>Real Player Rankings</h2>
+              <p>Zero bots or fake players. Only real accounts created on this browser that opted into public rankings appear here.</p>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Filter rankings">
+              <button type="button" class="tab-pill active" data-rank-filter="All">All Games</button>
+              <button type="button" class="tab-pill" data-rank-filter="Mind Garden">Mind Garden</button>
+              <button type="button" class="tab-pill" data-rank-filter="Forest Quest">Forest Quest</button>
+              <button type="button" class="tab-pill" data-rank-filter="Cosmic Run">Cosmic Run</button>
+              <button type="button" class="tab-pill" data-rank-filter="Tile Slide">Tile Slide</button>
+              <button type="button" class="tab-pill" data-rank-filter="Sky Hop">Sky Hop</button>
+            </div>
+          </div>
+
+          <div id="emptyRankingsBox" class="empty-rankings hidden">
+            <h3>No public real players yet</h3>
+            <p>
+              This leaderboard intentionally has no bot or seed accounts. Create an account or sign in (and keep <strong>Show on public rankings</strong> enabled in Account Settings) to claim #1.
+            </p>
+            <button type="button" id="emptyRankingsAuthBtn" class="btn btn-primary">Create Real Account</button>
+          </div>
+
+          <div class="table-wrap" id="rankingsTableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player &amp; Title</th>
+                  <th>Top Game</th>
+                  <th style="text-align:right;">Points</th>
+                </tr>
+              </thead>
+              <tbody id="rankingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOP / PAYMENTS & PREMIUM TITLE ================= -->
+    <section id="store">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop &amp; Premium Titles</h2>
+            <p>Simulated demo checkout — unlock your <strong>Premium Title</strong>, VIP badge, coins, and cosmetics.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter shop">
+            <button type="button" class="tab-pill active" data-store-filter="all">All</button>
+            <button type="button" class="tab-pill" data-store-filter="premium">Premium Title</button>
+            <button type="button" class="tab-pill" data-store-filter="coins">Coins</button>
+            <button type="button" class="tab-pill" data-store-filter="cosmetics">Cosmetics</button>
+          </div>
+        </div>
+
+        <div class="store-grid">
+          <div class="card featured-card" data-store-cat="premium">
+            <span class="featured-ribbon">👑 Premium Title</span>
+            <div>
+              <div class="icon-box" style="margin-bottom:12px;">👑</div>
+              <h3>Grand Patron Pass</h3>
+              <p>Unlocks the <strong>VIP</strong> badge, selectable Premium Titles, golden avatar frame, and 500 coins.</p>
+              <div class="price">$6.99 <span>one-time demo</span></div>
+              <ul class="card-list">
+                <li>✅ VIP badge on rankings &amp; profile</li>
+                <li>✅ Titles: "Grand Patron", "Sanctuary Sovereign"</li>
+                <li>✅ 500 Coins + 300 Points</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-gold btn-block buy-btn" data-id="premium_pass" data-name="Grand Patron Pass" data-price="6.99" data-coins="500" data-points="300" data-title="Grand Patron">Unlock Premium Title</button>
+          </div>
+
+          <div class="card" data-store-cat="coins">
+            <div>
+              <div class="icon-box" style="margin-bottom:12px;">🪙</div>
+              <h3>Starter Coin Pouch</h3>
+              <p>Great for testing cosmetics and climbing the real-player leaderboard.</p>
+              <div class="price">$2.99 <span>one-time demo</span></div>
+              <ul class="card-list">
+                <li>✅ 600 Find-and-Stay Coins</li>
+                <li>✅ +100 Leaderboard Points</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-accent btn-block buy-btn" data-id="coin_pouch" data-name="Starter Coin Pouch" data-price="2.99" data-coins="600" data-points="100" data-title="">Buy Coins</button>
+          </div>
+
+          <div class="card" data-store-cat="cosmetics">
+            <div>
+              <div class="icon-box" style="margin-bottom:12px;">🛸</div>
+              <h3>Cosmic Cruiser Skin</h3>
+              <p>Replaces your Cosmic Run rocket with a 🛸 UFO cruiser.</p>
+              <div class="price">$2.49 <span>one-time demo</span></div>
+              <ul class="card-list">
+                <li>✅ Playable 🛸 UFO in Cosmic Run</li>
+                <li>✅ "Starlight Pilot" title option</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-soft btn-block buy-btn" data-id="cosmic_skin" data-name="Cosmic Cruiser Skin" data-price="2.49" data-coins="120" data-points="120" data-title="Starlight Pilot">Unlock Skin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOWNLOADABLE APPS HUB (NOTES, TOOLS, GYM) ================= -->
+    <section id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Downloadable Apps Hub</h2>
+            <p>Free &amp; Pro apps across <strong>Notes</strong>, <strong>Tools</strong>, and <strong>Gym</strong>. Launch them in-browser or download standalone HTML app bundles.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter downloadable apps">
+            <button type="button" class="tab-pill active" data-app-filter="all">All Apps</button>
+            <button type="button" class="tab-pill" data-app-filter="notes">Notes</button>
+  <!-- ================= MULTI-STEP CREDIT CARD CHECKOUT WIZARD ================= -->
+  <div class="app-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="app-modal-inner narrow">
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker">Simulated Checkout</div>
+          <h2 id="checkoutTitle">Payment Checkout</h2>
+        </div>
+        <button type="button" class="icon-close modal-close" aria-label="Close checkout">×</button>
+      </div>
+
+      <div class="demo-warning-banner">
+        Demo / Non-Production Notice: No real money is charged and no payment data leaves your browser. Do <strong>not</strong> enter real bank or credit card details.
+      </div>
+
+      <div class="wizard-steps" aria-label="Checkout steps">
+        <div class="wizard-step-pill active" data-wiz-pill="1">1. Review</div>
+        <div class="wizard-step-pill" data-wiz-pill="2">2. Card &amp; Billing</div>
+        <div class="wizard-step-pill" data-wiz-pill="3">3. 3D-Secure</div>
+        <div class="wizard-step-pill" data-wiz-pill="4">4. Receipt</div>
+      </div>
+
+      <!-- STEP 1: ORDER REVIEW -->
+      <div id="wizStep1">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--sand);margin-bottom:12px;">
+          <div>
+            <div style="font-size:0.72rem;font-weight:700;color:var(--muted);">SELECTED ITEM</div>
+            <div id="checkoutItemName" style="font-weight:800;font-size:1.05rem;"></div>
+          </div>
+          <div id="checkoutItemPrice" style="font-size:1.2rem;font-weight:800;color:var(--olive);"></div>
+        </div>
+
+        <div id="qtyPlanRow" class="form-group">
+          <label class="form-label" for="checkoutPlanSelect">Plan / Quantity</label>
+          <select id="checkoutPlanSelect" class="form-select">
+            <option value="1">Standard (×1)</option>
+            <option value="2">Duo Pack (×2)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="promoInput">Promo Code (try COZY10 or STAY20)</label>
+          <div style="display:flex;gap:8px;">
+            <input id="promoInput" class="form-input" type="text" placeholder="Enter promo code" />
+            <button type="button" id="applyPromoBtn" class="btn btn-soft btn-sm">Apply</button>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Promo Discount</span><span id="sumDiscount">-$0.00</span></div>
+          <div class="summary-row"><span>Estimated Tax &amp; Fee (8%)</span><span id="sumTax">$0.00</span></div>
+          <div class="summary-row total"><span>Total Due</span><span id="sumTotal">$0.00</span></div>
+        </div>
+
+        <button type="button" id="wizToStep2" class="btn btn-primary btn-block">Continue to Card &amp; Billing →</button>
+      </div>
+
+      <!-- STEP 2: CARD & BILLING -->
+      <div id="wizStep2" class="hidden">
+        <div class="card-preview">
+          <div class="card-preview-top">
+            <span>Find-and-Stay Demo Card</span>
+            <span id="cardBrandBadge">CARD</span>
+          </div>
+          <div class="card-preview-num" id="cardPreviewNum">•••• •••• •••• ••••</div>
+          <div class="card-preview-bot">
+            <span id="cardPreviewName">CARDHOLDER NAME</span>
+            <span id="cardPreviewExp">MM/YY</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cardHolder">Cardholder Name</label>
+          <input class="form-input" id="cardHolder" type="text" placeholder="Alex Rivera" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cardNumber">Card Number (13–19 digits, Luhn checked)</label>
+          <input class="form-input" id="cardNumber" type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="cardExpiry">Expiry (MM/YY)</label>
+            <input class="form-input" id="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="12/29" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cardCvc">CVC / CVV</label>
+            <input class="form-input" id="cardCvc" type="text" inputmode="numeric" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="billingStreet">Billing Street Address</label>
+          <input class="form-input" id="billingStreet" type="text" placeholder="742 Evergreen Terrace" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div class="form-group">
+            <label class="form-label" for="billingCity">City</label>
+            <input class="form-input" id="billingCity" type="text" placeholder="Portland" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="billingPostal">Postal Code</label>
+            <input class="form-input" id="billingPostal" type="text" placeholder="97205" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="billingCountry">Country</label>
+            <input class="form-input" id="billingCountry" type="text" placeholder="United States" required />
+          </div>
+        </div>
+
+        <div id="cardFormError" class="form-error"></div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="wizBackTo1" class="btn btn-soft" style="flex:1;">← Back</button>
+          <button type="button" id="wizToStep3" class="btn btn-gold" style="flex:2;">Verify with 3D-Secure →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: 3D-SECURE OTP & PROCESSING -->
+      <div id="wizStep3" class="hidden">
+        <div class="summary-box">
+          <div style="font-weight:700;">3D-Secure Verification</div>
+          <div style="font-size:0.84rem;color:var(--muted);">
+            Enter the 6-digit demo OTP code: <strong>482910</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="otpCodeInput">One-Time Verification Code</label>
+          <input class="form-input" id="otpCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="482910" />
+        </div>
+        <div id="otpError" class="form-error"></div>
+
+        <div class="processing-box" id="processingBox">
+          <div class="proc-line" id="procStep1">• Validating card &amp; Luhn checksum</div>
+          <div class="proc-line" id="procStep2">• Authorizing demo funds</div>
+          <div class="proc-line" id="procStep3">• Issuing receipt &amp; unlocking entitlement</div>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="wizBackTo2" class="btn btn-soft" style="flex:1;">← Back</button>
+          <button type="button" id="confirmPaymentBtn" class="btn btn-gold" style="flex:2;">Authorize &amp; Pay</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: RECEIPT & UNLOCK -->
+      <div id="wizStep4" class="hidden">
+        <div class="receipt-box" id="receiptDetails"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="downloadReceiptJsonBtn" class="btn btn-soft btn-sm">⬇️ Receipt (.json)</button>
+          <button type="button" id="downloadReceiptTxtBtn" class="btn btn-soft btn-sm">📄 Receipt (.txt)</button>
+          <button type="button" id="printReceiptBtn" class="btn btn-soft btn-sm">🖨️ Print</button>
+        </div>
+        <button type="button" id="finishCheckoutBtn" class="btn btn-primary btn-block" style="margin-top:12px;">Done &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="cosmicRunPage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🚀 Cosmic Run</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="crScore">0</span></div>
+        <div class="hud-pill">Best: <span id="crBest">0</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="crStart">▶ Start Run</button>
+      </div>
+      <div class="game-stage"><canvas id="crCanvas" class="game-canvas" width="520" height="300" style="background:#1c2333;"></canvas><div id="crStatus" style="font-weight:700;color:var(--olive);">Press Start Run!</div></div>
+    </div>
+  </div>
+
+  <div class="game-page" id="wordScramblePage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🔤 Cozy Word Scramble</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="wsScore">0</span></div>
+        <div class="hud-pill">Streak: <span id="wsStreak">0</span></div>
+        <div class="hud-pill">Time: <span id="wsTime">30</span>s</div>
+        <button type="button" class="btn btn-soft btn-sm" id="wsHintBtn">💡 Hint</button>
+        <button type="button" class="btn btn-soft btn-sm" id="wsSkipBtn">↻ New Word</button>
+      </div>
+      <div class="game-stage">
+        <div class="scramble-word" id="wsScrambled">-----</div>
+        <div id="wsHintText" style="font-size:0.86rem;color:var(--muted);"></div>
+        <form id="wsForm" style="display:flex;gap:8px;width:100%;max-width:360px;">
+          <input type="text" id="wsInput" class="form-input" placeholder="Type answer..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Check</button>
+        </form>
+        <div id="wsStatus" style="font-weight:700;color:var(--olive);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="pondCatchPage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🪷 Pond Catch</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="pcScore">0</span></div>
+        <div class="hud-pill">Lives: <span id="pcLives">3</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="pcStart">▶ Start Fishing</button>
+      </div>
+      <div class="game-stage"><canvas id="pcCanvas" class="game-canvas" width="520" height="300" style="background:linear-gradient(180deg,#d8eef2 0%,#a9d6dc 100%);"></canvas><div id="pcStatus" style="font-weight:700;color:var(--olive);">Catch fish &amp; lotus!</div></div>
+    </div>
+  </div>
+
+  <div class="game-page" id="campfirePage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🔥 Campfire Clicker</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Warmth: <span id="cfWarmth">0</span></div>
+        <div class="hud-pill">Per Click: <span id="cfPerClick">1</span></div>
+        <div class="hud-pill">Per Sec: <span id="cfPerSec">0</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="cfCashOut">Claim (50 Warmth → 10 Coins)</button>
+      </div>
+      <div class="game-stage">
+        <button type="button" class="fire-btn" id="cfFireBtn">🔥</button>
+        <div class="upgrade-grid">
+          <button type="button" class="btn btn-soft btn-sm" id="cfUpgBellows">💨 Bellows • <span id="cfCostBellows">15</span></button>
+          <button type="button" class="btn btn-soft btn-sm" id="cfUpgLantern">🏮 Lantern • <span id="cfCostLantern">30</span></button>
+          <button type="button" class="btn btn-soft btn-sm" id="cfUpgKettle">🫖 Kettle • <span id="cfCostKettle">100</span></button>
+        </div>
+        <div id="cfStatus" style="font-weight:700;color:var(--olive);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NEW 6 GAME MODALS ================= -->
+  <div class="game-page" id="memoryGrovePage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>sequence Memory Grove</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Round: <span id="mggRound">0</span></div>
+        <div class="hud-pill">Score: <span id="mggScore">0</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="mggStart">▶ Start Sequence</button>
+      </div>
+      <div class="game-stage">
+        <div id="mggPadGrid" style="display:grid;grid-template-columns:repeat(2,110px);gap:12px;"></div>
+        <div id="mggStatus" style="font-weight:700;color:var(--olive);">Click Start Sequence to play.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="tileSlidePage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🔢 Tile Slide</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Moves: <span id="tsMoves">0</span></div>
+        <button type="button" class="btn btn-soft btn-sm" id="tsShuffle">↻ Shuffle</button>
+      </div>
+      <div class="game-stage"><div class="slide-grid" id="tsGrid"></div><div id="tsStatus" style="font-weight:700;color:var(--olive);">Order 1 through 8!</div></div>
+    </div>
+  </div>
+
+  <div class="game-page" id="numberDashPage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>⚡ Number Dash</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="ndScore">0</span></div>
+        <div class="hud-pill">Time: <span id="ndTime">25</span>s</div>
+        <button type="button" class="btn btn-accent btn-sm" id="ndStart">▶ Start Dash</button>
+      </div>
+      <div class="game-stage">
+        <div id="ndProblem" style="font-size:2rem;font-weight:800;color:var(--olive);">Ready?</div>
+        <form id="ndForm" style="display:flex;gap:8px;max-width:260px;width:100%;">
+          <input type="number" id="ndInput" class="form-input" placeholder="Answer" />
+          <button type="submit" class="btn btn-primary">Go</button>
+        </form>
+        <div id="ndStatus" style="font-weight:700;color:var(--olive);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="colorMatchPage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🎨 Color Match</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="cmScore">0</span></div>
+        <div class="hud-pill">Streak: <span id="cmStreak">0</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="cmNew">↻ New Round</button>
+      </div>
+      <div class="game-stage">
+        <div class="color-swatch" id="cmSwatch">OLIVE</div>
+        <div class="color-choices" id="cmChoices"></div>
+        <div id="cmStatus" style="font-weight:700;color:var(--olive);">Match the INK color!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="lanternMazePage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>🏮 Lantern Maze</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Steps: <span id="lmSteps">0</span></div>
+        <button type="button" class="btn btn-soft btn-sm" id="lmReset">↻ Reset</button>
+      </div>
+      <div class="game-stage">
+        <div class="forest-grid" id="lmGrid"></div>
+        <div class="dpad">
+          <div></div><button type="button" data-lm-dir="up">↑</button><div></div>
+          <button type="button" data-lm-dir="left">←</button><button type="button" data-lm-dir="down">↓</button><button type="button" data-lm-dir="right">→</button>
+        </div>
+        <div id="lmStatus" style="font-weight:700;color:var(--olive);">Reach the ⛩️ gate!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-page" id="skyHopPage" role="dialog" aria-modal="true">
+    <div class="game-page-inner">
+      <div class="modal-header"><button type="button" class="btn btn-primary btn-sm game-back">← Back</button><button type="button" class="icon-close game-back">×</button></div>
+      <h1>☁️ Sky Hop</h1>
+      <div class="game-hud">
+        <div class="hud-pill">Score: <span id="shScore">0</span></div>
+        <button type="button" class="btn btn-accent btn-sm" id="shStart">▶ Start Hopping</button>
+        <button type="button" class="btn btn-primary btn-sm" id="shJump">↑ Hop (Space)</button>
+      </div>
+      <div class="game-stage"><canvas id="shCanvas" class="game-canvas" width="520" height="300" style="background:linear-gradient(180deg,#cfe8f7 0%,#eef6fb 100%);"></canvas><div id="shStatus" style="font-weight:700;color:var(--olive);">Press Start Hopping!</div></div>
+    </div>
+  </div>
+
+  <!-- ================= AUTH MODAL ================= -->
+  <div class="app-modal" id="authModal" role="dialog" aria-modal="true">
+    <div class="app-modal-inner narrow">
+      <div class="modal-header"><h2>Your Real Account</h2><button type="button" class="icon-close modal-close">×</button></div>
+      <div class="segmented">
+        <button type="button" class="active" data-auth-tab="signin">Sign In</button>
+        <button type="button" data-auth-tab="signup">Create Account</button>
+  <!-- ================= IN-BROWSER APP RUNNER MODAL ================= -->
+  <div class="app-modal" id="appRunnerModal" role="dialog" aria-modal="true">
+    <div class="app-modal-inner">
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker" id="appRunnerKicker">APP</div>
+          <h2 id="appRunnerTitle">App</h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="appRunnerDownloadBtn" class="btn btn-soft btn-sm">⬇️ Download .html</button>
+          <button type="button" class="icon-close modal-close">×</button>
+        </div>
+      </div>
+
+      <!-- NOTES VIEW -->
+      <div id="appViewNotes" class="app-runner-box hidden">
+        <form id="noteForm" style="display:grid;gap:10px;">
+          <input class="form-input" id="noteTitleInput" type="text" placeholder="Note title..." required />
+          <textarea class="form-textarea" id="noteBodyInput" rows="3" placeholder="Write your note..." required></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm">Save Note</button>
+            <button type="button" id="exportNotesBtn" class="btn btn-soft btn-sm">Export Notes (.json)</button>
+          </div>
+        </form>
+        <div class="note-list" id="notesList"></div>
+      </div>
+
+      <!-- TOOLS VIEW -->
+      <div id="appViewTools" class="app-runner-box hidden">
+        <div class="tool-tabs">
+          <button type="button" class="tab-pill active" data-tool-tab="calc">Calculator</button>
+          <button type="button" class="tab-pill" data-tool-tab="timer">Timer</button>
+          <button type="button" class="tab-pill" data-tool-tab="convert">Unit Converter</button>
+        </div>
+
+        <div id="toolCalcPanel" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="form-input" id="calcExpr" type="text" placeholder="e.g. (120 * 0.85) + 14" style="max-width:260px;" />
+          <button type="button" id="calcRunBtn" class="btn btn-primary btn-sm">Calculate</button>
+          <div class="hud-pill">Result: <span id="calcResult">—</span></div>
+        </div>
+
+        <div id="toolTimerPanel" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="form-input" id="timerSecInput" type="number" min="1" value="60" style="width:110px;" />
+          <button type="button" id="timerStartBtn" class="btn btn-accent btn-sm">Start</button>
+          <button type="button" id="timerStopBtn" class="btn btn-soft btn-sm">Stop</button>
+          <div class="hud-pill">Remaining: <span id="timerDisplay">60s</span></div>
+        </div>
+
+        <div id="toolConvertPanel" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="form-input" id="convVal" type="number" step="any" value="5" style="width:120px;" />
+          <select class="form-select" id="convMode" style="width:auto;">
+            <option value="km_mi">km → miles</option>
+            <option value="kg_lb">kg → lbs</option>
+            <option value="c_f">°C → °F</option>
+          </select>
+          <div class="hud-pill">Output: <span id="convOut">3.11 mi</span></div>
+        </div>
+      </div>
+
+      <!-- GYM VIEW -->
+      <div id="appViewGym" class="app-runner-box hidden">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <div class="hud-pill">Rest Timer: <span id="gymRestDisplay">90s</span></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="gymRestStartBtn" class="btn btn-accent btn-sm">Start 90s Rest</button>
+            <button type="button" id="exportGymBtn" class="btn btn-soft btn-sm">Export Log (.csv)</button>
+          </div>
+        </div>
+        <form id="gymForm" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;">
+          <input class="form-input" id="gymExercise" type="text" placeholder="Exercise (e.g. Goblet Squat)" required />
+          <input class="form-input" id="gymSets" type="text" placeholder="3x10" required />
+          <input class="form-input" id="gymWeight" type="text" placeholder="40kg" />
+          <button type="submit" class="btn btn-primary btn-sm">Log</button>
+        </form>
+        <div id="gymLogList" style="display:grid;gap:8px;max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DEMO CHECKOUT MODAL ================= -->
+  <div class="app-modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="app-modal-inner narrow">
+      <div class="modal-header"><h2>Demo Checkout</h2><button type="button" class="icon-close modal-close">×</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--sand);margin-bottom:14px;">
+        <div><div style="font-size:0.72rem;font-weight:700;color:var(--muted);">ITEM</div><div id="checkoutItemName" style="font-weight:800;"></div></div>
+        <div id="checkoutItemPrice" style="font-size:1.25rem;font-weight:800;color:var(--olive);"></div>
+      </div>
+      <form id="checkoutForm">
+        <div class="form-group"><label class="form-label" for="cardNumber">Demo Card</label><input class="form-input" id="cardNumber" type="text" maxlength="19" required placeholder="4242 4242 4242 4242" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group"><label class="form-label" for="cardExpiry">Expiry</label><input class="form-input" id="cardExpiry" type="text" maxlength="5" required placeholder="12/28" /></div>
+          <div class="form-group"><label class="form-label" for="cardCvc">CVV</label><input class="form-input" id="cardCvc" type="text" maxlength="4" required placeholder="123" /></div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Complete Demo Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const USERS_KEY = 'findAndStay_real_users_v3';
+      const SESSION_KEY = 'findAndStay_real_session_v3';
+      const NOTES_KEY = 'findAndStay_notes_v1';
+      const GYM_KEY = 'findAndStay_gym_v1';
+
+      const APPS_CATALOG = {
+        pocket_notes: { id: 'pocket_notes', name: 'Pocket Notes', category: 'notes', tier: 'free', price: 0, coins: 0, points: 0 },
+        journal_vault_pro: { id: 'journal_vault_pro', name: 'Journal Vault Pro', category: 'notes', tier: 'paid', price: 4.99, coins: 150, points: 120 },
+        desk_toolkit: { id: 'desk_toolkit', name: 'Desk Utility Kit', category: 'tools', tier: 'free', price: 0, coins: 0, points: 0 },
+        focus_studio_pro: { id: 'focus_studio_pro', name: 'Focus Studio Suite', category: 'tools', tier: 'paid', price: 3.99, coins: 120, points: 100 },
+        gym_log_lite: { id: 'gym_log_lite', name: 'Gym Log Lite', category: 'gym', tier: 'free', price: 0, coins: 0, points: 0 },
+        iron_coach_pro: { id: 'iron_coach_pro', name: 'IronCoach Pro', category: 'gym', tier: 'paid', price: 5.99, coins: 200, points: 160 }
+      };
+
+      const AVATARS = [
+        { id: 'leaf', emoji: '🌿', bg: '#e3ecd3' },
+        { id: 'sprout', emoji: '🌱', bg: '#dcefd8' },
+        { id: 'mushroom', emoji: '🍄', bg: '#f7dfd7' },
+        { id: 'frog', emoji: '🐸', bg: '#d7ebd4' },
+        { id: 'fox', emoji: '🦊', bg: '#f9e1cd' },
+        { id: 'owl', emoji: '🦉', bg: '#e8e2d0' },
+        { id: 'cat', emoji: '🐱', bg: '#f5e8d3' },
+        { id: 'bee', emoji: '🐝', bg: '#fcf2c7' },
+        { id: 'rocket', emoji: '🚀', bg: '#dce7f5' },
+        { id: 'star', emoji: '⭐', bg: '#faf0c8' },
+        { id: 'planet', emoji: '🪐', bg: '#e6dcf5' },
+        { id: 'fire', emoji: '🔥', bg: '#fae0d7' }
+      ];
+
+      let selectedSignupAvatar = AVATARS[0].id;
+      let currentRankFilter = 'All';
+      let currentGameFilter = 'all';
+      let gameSearchQuery = '';
+      let pendingItem = null;
+      let checkoutState = null;
+      let lastReceipt = null;
+      let toastTimer = null;
+      let activeGameId = null;
+      let deferredInstallPrompt = null;
+
+      // ---------- PWA Manifest ----------
+      const appManifest = {
+        name: 'Find-and-Stay — Cozy Gaming Hub',
+        short_name: 'Find-and-Stay',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f5f2e8',
+        theme_color: '#596b3c'
+      };
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(appManifest, null, 2)], { type: 'application/json' }));
+      document.head.appendChild(manifestLink);
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+      // ---------- Real Account Storage (ZERO Bots) ----------
+      const loadUsers = () => {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+        catch { return []; }
+      };
+      const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      const getSessionEmail = () => localStorage.getItem(SESSION_KEY);
+      const getUser = () => loadUsers().find((u) => u.email === getSessionEmail()) || null;
+      const updateUser = (fn) => {
+        const email = getSessionEmail();
+        if (!email) return null;
+        const users = loadUsers();
+        const idx = users.findIndex((u) => u.email === email);
+        if (idx === -1) return null;
+        fn(users[idx]);
+        saveUsers(users);
+        return users[idx];
+      };
+      const getAvatar = (id) => AVATARS.find((a) => a.id === id) || AVATARS[0];
+
+      function applyPreferences() {
+        const user = getUser();
+        document.body.classList.toggle('reduced-motion', Boolean(user && user.reducedMotion));
+      }
+
+      function awardScore(gameName, points, coins) {
+        const user = getUser();
+        if (!user) return false;
+        updateUser((u) => {
+          u.points = (u.points || 0) + points;
+          u.coins = (u.coins || 0) + coins;
+          u.bestScores = u.bestScores || {};
+          u.bestScores[gameName] = Math.max(u.bestScores[gameName] || 0, points);
+          u.topGame = gameName;
+        });
+        renderNavAndProfile();
+        renderRankings();
+        renderBestBadges();
+        return true;
+      }
+
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
+
+      // ---------- Modals ----------
+      function stopAllGames() {
+        stopCosmicRun();
+        stopPondCatch();
+        stopSkyHop();
+        stopWordTimer();
+        stopNumberDash();
+        clearInterval(mgTimerId);
+        activeGameId = null;
+      }
+      function closeAllModals() {
+        stopAllGames();
+        document.querySelectorAll('.game-page, .app-modal').forEach((el) => el.classList.remove('active'));
+        document.body.style.overflow = '';
+      }
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        closeAllModals();
+        el.classList.add('active');
+        el.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        activeGameId = id;
+      }
+
+      document.querySelectorAll('.game-back, .modal-close').forEach((btn) => btn.addEventListener('click', closeAllModals));
+      document.querySelectorAll('.game-page, .app-modal').forEach((ov) => ov.addEventListener('click', (e) => { if (e.target === ov) closeAllModals(); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+
+      // ---------- Downloads ----------
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function downloadApp(label) {
+        triggerDownload('Find-and-Stay-App.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html');
+        showToast(`Downloaded Find-and-Stay-App.html (${label}).`);
+      }
+
+      function downloadStandaloneApp(appId) {
+        const app = APPS_CATALOG[appId];
+        if (!app) return;
+        const bundle = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${app.name}</title><style>body{font-family:Inter,system-ui,sans-serif;background:#f5f2e8;color:#292d24;padding:32px;max-width:720px;margin:0 auto}.box{background:#fffdf6;border:1px solid #e8e2d0;border-radius:20px;padding:24px}</style></head><body><div class="box"><h1>${app.name}</h1><p>Category: ${app.category.toUpperCase()} • Tier: ${app.tier.toUpperCase()}</p><p>Standalone bundle generated by Find-and-Stay.</p></div></body></html>`;
+        triggerDownload(`${app.id}.html`, bundle, 'text/html');
+        showToast(`Downloaded ${app.id}.html`);
+      }
+
+      document.getElementById('downloadManifestBtn').addEventListener('click', () => {
+        triggerDownload('manifest.json', JSON.stringify(appManifest, null, 2), 'application/json');
+        showToast('Downloaded manifest.json');
+      });
+
+      function hasAppAccess(app) {
+        if (app.tier === 'free') return true;
+        const user = getUser();
+        return Boolean(user && (user.items || []).includes(app.id));
+      }
+
+      function startCheckoutForApp(app, afterUnlockFn) {
+        openCheckoutWizard({
+          id: app.id,
+          name: app.name,
+          price: app.price,
+          coins: app.coins,
+          points: app.points,
+          title: '',
+          allowQty: false,
+          onComplete: afterUnlockFn
+        });
+      }
+      // ---------- Multi-Step Credit Card Checkout Wizard ----------
+      function setWizardStep(step) {
+        [1, 2, 3, 4].forEach((n) => {
+          document.getElementById(`wizStep${n}`).classList.toggle('hidden', n !== step);
+          const pill = document.querySelector(`[data-wiz-pill="${n}"]`);
+          pill.classList.toggle('active', n === step);
+          pill.classList.toggle('done', n < step);
+        });
+      }
+
+      function computeTotals() {
+        if (!checkoutState) return { subtotal: 0, discount: 0, tax: 0, total: 0 };
+        const qty = checkoutState.allowQty ? Number(document.getElementById('checkoutPlanSelect').value || 1) : 1;
+        const subtotal = checkoutState.unitPrice * qty;
+        const discount = +(subtotal * checkoutState.discountRate).toFixed(2);
+        const taxable = Math.max(0, subtotal - discount);
+        const tax = +(taxable * 0.08).toFixed(2);
+        const total = +(taxable + tax).toFixed(2);
+        return { qty, subtotal, discount, tax, total };
+      }
+
+      function renderCheckoutTotals() {
+        const t = computeTotals();
+        document.getElementById('sumSubtotal').textContent = `$${t.subtotal.toFixed(2)}`;
+        document.getElementById('sumDiscount').textContent = `-$${t.discount.toFixed(2)}`;
+        document.getElementById('sumTax').textContent = `$${t.tax.toFixed(2)}`;
+        document.getElementById('sumTotal').textContent = `$${t.total.toFixed(2)}`;
+      }
+
+      function openCheckoutWizard(item) {
+        pendingItem = item;
+        checkoutState = {
+          id: item.id,
+          name: item.name,
+          unitPrice: Number(item.price) || 0,
+          coins: Number(item.coins) || 0,
+          points: Number(item.points) || 0,
+          title: item.title || '',
+          allowQty: item.allowQty !== false,
+          discountRate: 0,
+          promoCode: '',
+          onComplete: item.onComplete || null
+        };
+        document.getElementById('checkoutItemName').textContent = checkoutState.name;
+        document.getElementById('checkoutItemPrice').textContent = `$${checkoutState.unitPrice.toFixed(2)}`;
+        document.getElementById('qtyPlanRow').classList.toggle('hidden', !checkoutState.allowQty);
+        document.getElementById('checkoutPlanSelect').value = '1';
+        document.getElementById('promoInput').value = '';
+        document.getElementById('cardFormError').style.display = 'none';
+        document.getElementById('otpError').style.display = 'none';
+        document.getElementById('otpCodeInput').value = '482910';
+        ['procStep1', 'procStep2', 'procStep3'].forEach((id) => {
+          document.getElementById(id).className = 'proc-line';
+        });
+        renderCheckoutTotals();
+        setWizardStep(1);
+        openModal('checkoutModal');
+      }
+
+      function detectCardBrand(digits) {
+        if (/^4/.test(digits)) return 'Visa';
+        if (/^(5[1-5]|2[2-7])/.test(digits)) return 'Mastercard';
+        if (/^3[47]/.test(digits)) return 'Amex';
+        if (/^(6011|65|64[4-9])/.test(digits)) return 'Discover';
+        return 'Card';
+      }
+
+      function passesLuhn(digits) {
+        if (!/^\d{13,19}$/.test(digits)) return false;
+        let sum = 0;
+        let alt = false;
+        for (let i = digits.length - 1; i >= 0; i--) {
+          let n = Number(digits[i]);
+          if (alt) { n *= 2; if (n > 9) n -= 9; }
+          sum += n;
+          alt = !alt;
+        }
+        return sum % 10 === 0;
+      }
+
+      function updateCardPreview() {
+        const raw = document.getElementById('cardNumber').value.replace(/\D/g, '').slice(0, 19);
+        const grouped = raw.replace(/(.{4})/g, '$1 ').trim();
+        document.getElementById('cardNumber').value = grouped;
+        document.getElementById('cardBrandBadge').textContent = detectCardBrand(raw);
+        document.getElementById('cardPreviewNum').textContent = grouped || '•••• •••• •••• ••••';
+        const holder = document.getElementById('cardHolder').value.trim().toUpperCase();
+        document.getElementById('cardPreviewName').textContent = holder || 'CARDHOLDER NAME';
+        const exp = document.getElementById('cardExpiry').value.trim();
+        document.getElementById('cardPreviewExp').textContent = exp || 'MM/YY';
+      }
+
+      document.getElementById('cardNumber').addEventListener('input', updateCardPreview);
+      document.getElementById('cardHolder').addEventListener('input', updateCardPreview);
+      document.getElementById('cardExpiry').addEventListener('input', (e) => {
+        const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+        e.target.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+        updateCardPreview();
+      });
+
+      document.getElementById('checkoutPlanSelect').addEventListener('change', renderCheckoutTotals);
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        if (code === 'COZY10') { checkoutState.discountRate = 0.10; checkoutState.promoCode = code; showToast('Applied COZY10 (10% off)'); }
+        else if (code === 'STAY20') { checkoutState.discountRate = 0.20; checkoutState.promoCode = code; showToast('Applied STAY20 (20% off)'); }
+        else { checkoutState.discountRate = 0; checkoutState.promoCode = ''; showToast('Unknown demo code. Try COZY10 or STAY20.'); }
+        renderCheckoutTotals();
+      });
+
+      document.getElementById('wizToStep2').addEventListener('click', () => { updateCardPreview(); setWizardStep(2); });
+      document.getElementById('wizBackTo1').addEventListener('click', () => setWizardStep(1));
+      document.getElementById('wizBackTo2').addEventListener('click', () => setWizardStep(2));
+
+      document.getElementById('wizToStep3').addEventListener('click', () => {
+        const err = document.getElementById('cardFormError');
+        const holder = document.getElementById('cardHolder').value.trim();
+        const digits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+        const exp = document.getElementById('cardExpiry').value.trim();
+        const cvc = document.getElementById('cardCvc').value.replace(/\D/g, '');
+        const street = document.getElementById('billingStreet').value.trim();
+        const city = document.getElementById('billingCity').value.trim();
+        const postal = document.getElementById('billingPostal').value.trim();
+        const country = document.getElementById('billingCountry').value.trim();
+
+        const expMatch = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(exp);
+        let expValid = false;
+        if (expMatch) {
+          const month = Number(expMatch[1]);
+          const year = 2000 + Number(expMatch[2]);
+          const now = new Date();
+          const curYear = now.getFullYear();
+          const curMonth = now.getMonth() + 1;
+          expValid = year > curYear || (year === curYear && month >= curMonth);
+        }
+
+        if (holder.length < 2) { err.textContent = 'Enter the cardholder name.'; err.style.display = 'block'; return; }
+        if (!passesLuhn(digits)) { err.textContent = 'Enter a valid 13–19 digit card number (e.g. 4242 4242 4242 4242).'; err.style.display = 'block'; return; }
+        if (!expValid) { err.textContent = 'Enter a valid future MM/YY expiry date.'; err.style.display = 'block'; return; }
+        if (!/^\d{3,4}$/.test(cvc)) { err.textContent = 'Enter a 3- or 4-digit CVC.'; err.style.display = 'block'; return; }
+        if (!street || !city || !postal || !country) { err.textContent = 'Complete all billing address fields.'; err.style.display = 'block'; return; }
+
+        err.style.display = 'none';
+        setWizardStep(3);
+      });
+
+      document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+        const otpErr = document.getElementById('otpError');
+        const otp = document.getElementById('otpCodeInput').value.trim();
+        if (otp !== '482910') {
+          otpErr.textContent = 'Invalid demo OTP. Use 482910.';
+          otpErr.style.display = 'block';
+          return;
+        }
+        otpErr.style.display = 'none';
+
+        const payBtn = document.getElementById('confirmPaymentBtn');
+        payBtn.disabled = true;
+        const s1 = document.getElementById('procStep1');
+        const s2 = document.getElementById('procStep2');
+        const s3 = document.getElementById('procStep3');
+
+        s1.className = 'proc-line active';
+        setTimeout(() => { s1.className = 'proc-line done'; s1.textContent = '✓ Card & Luhn checksum validated'; s2.className = 'proc-line active'; }, 450);
+        setTimeout(() => { s2.className = 'proc-line done'; s2.textContent = '✓ Demo funds authorized'; s3.className = 'proc-line active'; }, 950);
+        setTimeout(() => {
+          s3.className = 'proc-line done';
+          s3.textContent = '✓ Receipt issued & entitlement unlocked';
+          payBtn.disabled = false;
+
+          const digits = document.getElementById('cardNumber').value.replace(/\D/g, '');
+          const brand = detectCardBrand(digits);
+          const last4 = digits.slice(-4);
+          const t = computeTotals();
+          const txId = `FNS-${Date.now().toString(36).toUpperCase()}`;
+          const timestamp = new Date().toISOString();
+
+          const user = getUser();
+          if (user) {
+            updateUser((u) => {
+              u.coins = (u.coins || 0) + checkoutState.coins * t.qty;
+              u.points = (u.points || 0) + checkoutState.points * t.qty;
+              u.items = u.items || [];
+              if (!u.items.includes(checkoutState.id)) u.items.push(checkoutState.id);
+              u.unlockedTitles = u.unlockedTitles || ['Explorer'];
+              if (checkoutState.id === 'premium_pass') {
+                u.isVip = true;
+                ['Grand Patron', 'Sanctuary Sovereign'].forEach((title) => { if (!u.unlockedTitles.includes(title)) u.unlockedTitles.push(title); });
+                u.activeTitle = 'Grand Patron';
+              } else if (checkoutState.title && !u.unlockedTitles.includes(checkoutState.title)) {
+                u.unlockedTitles.push(checkoutState.title);
+                u.activeTitle = checkoutState.title;
+              }
+            });
+            renderNavAndProfile();
+            renderRankings();
+          }
+
+          lastReceipt = {
+            mode: 'DEMO_SIMULATION_ONLY',
+            transactionId: txId,
+            timestamp,
+            account: user ? user.username : 'Guest',
+            item: checkoutState.name,
+            quantity: t.qty,
+            promoCode: checkoutState.promoCode || null,
+            subtotal: t.subtotal,
+            discount: t.discount,
+            tax: t.tax,
+            total: t.total,
+            paymentMethod: `${brand} •••• ${last4}`,
+            billingCity: document.getElementById('billingCity').value.trim(),
+            billingCountry: document.getElementById('billingCountry').value.trim()
+          };
+
+          document.getElementById('receiptDetails').innerHTML = `
+            <div class="summary-row"><span>Transaction ID</span><strong>${lastReceipt.transactionId}</strong></div>
+            <div class="summary-row"><span>Item</span><strong>${lastReceipt.item} (×${lastReceipt.quantity})</strong></div>
+            <div class="summary-row"><span>Card</span><span>${lastReceipt.paymentMethod}</span></div>
+            <div class="summary-row"><span>Billing</span><span>${lastReceipt.billingCity}, ${lastReceipt.billingCountry}</span></div>
+            <div class="summary-row total"><span>Total Paid (Demo)</span><span>$${lastReceipt.total.toFixed(2)}</span></div>
+          `;
+          setWizardStep(4);
+          showToast(user ? `Unlocked ${lastReceipt.item}!` : 'Demo receipt issued (sign in to save unlocks).');
+        }, 1450);
+      });
+
+      document.getElementById('downloadReceiptJsonBtn').addEventListener('click', () => {
+        if (!lastReceipt) return;
+        triggerDownload(`receipt-${lastReceipt.transactionId}.json`, JSON.stringify(lastReceipt, null, 2), 'application/json');
+      });
+      document.getElementById('downloadReceiptTxtBtn').addEventListener('click', () => {
+        if (!lastReceipt) return;
+        const txt = [
+          'FIND-AND-STAY DEMO RECEIPT (NO REAL CHARGE)',
+          `Transaction: ${lastReceipt.transactionId}`,
+          `Date: ${lastReceipt.timestamp}`,
+          `Item: ${lastReceipt.item} x${lastReceipt.quantity}`,
+          `Card: ${lastReceipt.paymentMethod}`,
+          `Total: $${lastReceipt.total.toFixed(2)}`
+        ].join('\n');
+        triggerDownload(`receipt-${lastReceipt.transactionId}.txt`, txt, 'text/plain');
+      });
+      document.getElementById('printReceiptBtn').addEventListener('click', () => window.print());
+      document.getElementById('finishCheckoutBtn').addEventListener('click', () => {
+        const cb = checkoutState && checkoutState.onComplete;
+        pendingItem = null;
+        checkoutState = null;
+        closeAllModals();
+        if (typeof cb === 'function') cb();
+      });
+
+      // ---------- Shop Checkout ----------
+      document.querySelectorAll('.buy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openCheckoutWizard({
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: Number(btn.dataset.price),
+            coins: Number(btn.dataset.coins),
+            points: Number(btn.dataset.points),
+            title: btn.dataset.title || '',
+            allowQty: true
+          });
+        });
+      });
+      document.getElementById('calcRunBtn').addEventListener('click', () => {
+        const expr = document.getElementById('calcExpr').value;
+        if (!/^[0-9+\-*/().\s]+$/.test(expr)) { document.getElementById('calcResult').textContent = 'Invalid'; return; }
+        try {
+          const val = Function(`"use strict"; return (${expr});`)();
+          document.getElementById('calcResult').textContent = Number.isFinite(val) ? String(val) : 'Error';
+        } catch { document.getElementById('calcResult').textContent = 'Error'; }
+      });
+      let toolTimerIv = null, toolRemaining = 60;
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        clearInterval(toolTimerIv);
+        toolRemaining = Math.max(1, Number(document.getElementById('timerSecInput').value) || 60);
+        document.getElementById('timerDisplay').textContent = `${toolRemaining}s`;
+        toolTimerIv = setInterval(() => {
+          toolRemaining--;
+          document.getElementById('timerDisplay').textContent = `${Math.max(0, toolRemaining)}s`;
+          if (toolRemaining <= 0) { clearInterval(toolTimerIv); showToast('Timer finished!'); }
+        }, 1000);
+      });
+      document.getElementById('timerStopBtn').addEventListener('click', () => clearInterval(toolTimerIv));
+      function updateConverter() {
+        const v = Number(document.getElementById('convVal').value) || 0;
+        const m = document.getElementById('convMode').value;
+        let out = '';
+        if (m === 'km_mi') out = `${(v * 0.621371).toFixed(2)} mi`;
+        if (m === 'kg_lb') out = `${(v * 2.20462).toFixed(2)} lb`;
+        if (m === 'c_f') out = `${((v * 9) / 5 + 32).toFixed(1)} °F`;
+        document.getElementById('convOut').textContent = out;
+      }
+      document.getElementById('convVal').addEventListener('input', updateConverter);
+      document.getElementById('convMode').addEventListener('change', updateConverter);
+
+      // Gym App State
+      const loadGym = () => { try { return JSON.parse(localStorage.getItem(GYM_KEY)) || []; } catch { return []; } };
+      const saveGym = (g) => localStorage.setItem(GYM_KEY, JSON.stringify(g));
+      function renderGymLog() {
+        const list = document.getElementById('gymLogList');
+        const logs = loadGym();
+        list.innerHTML = logs.length ? '' : '<p style="color:var(--muted);font-size:0.86rem;">No workouts logged yet.</p>';
+        logs.forEach((l) => {
+          const row = document.createElement('div');
+          row.className = 'gym-log-item';
+          row.innerHTML = `<span><strong>${l.exercise}</strong> • ${l.sets}</span><span style="color:var(--muted);">${l.weight || 'BW'}</span>`;
+          list.appendChild(row);
+        });
+      }
+      document.getElementById('gymForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const exercise = document.getElementById('gymExercise').value.trim();
+        const sets = document.getElementById('gymSets').value.trim();
+        const weight = document.getElementById('gymWeight').value.trim();
+        if (!exercise || !sets) return;
+        const logs = loadGym();
+        logs.unshift({ exercise, sets, weight, date: new Date().toLocaleDateString() });
+        saveGym(logs);
+        e.target.reset();
+        renderGymLog();
+        showToast('Workout logged!');
+      });
+      document.getElementById('exportGymBtn').addEventListener('click', () => {
+        const rows = [['Exercise', 'Sets', 'Weight', 'Date'], ...loadGym().map((l) => [l.exercise, l.sets, l.weight, l.date])];
+        const csv = rows.map((r) => r.map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        triggerDownload('find-and-stay-workouts.csv', csv, 'text/csv');
+      });
+      let gymRestIv = null;
+      document.getElementById('gymRestStartBtn').addEventListener('click', () => {
+        clearInterval(gymRestIv);
+        let rem = 90;
+        document.getElementById('gymRestDisplay').textContent = `${rem}s`;
+        gymRestIv = setInterval(() => {
+          rem--;
+          document.getElementById('gymRestDisplay').textContent = `${Math.max(0, rem)}s`;
+          if (rem <= 0) { clearInterval(gymRestIv); showToast('Rest complete — next set!'); }
+        }, 1000);
+      });
+
+      // ---------- Auth, Profile & Account Settings ----------
+      const navAuthBtn = document.getElementById('navAuthBtn');
+      const navSettingsBtn = document.getElementById('navSettingsBtn');
+
+      function renderAvatarGrid(containerId, activeId, onPick) {
+        const grid = document.getElementById(containerId);
+        grid.innerHTML = '';
+        AVATARS.forEach((av) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `avatar-option ${av.id === activeId ? 'selected' : ''}`;
+          btn.style.background = av.bg;
+          btn.textContent = av.emoji;
+          btn.addEventListener('click', () => onPick(av.id));
+          grid.appendChild(btn);
+        });
+      }
+
+      function switchAuthTab(tab) {
+        document.querySelectorAll('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b.dataset.authTab === tab));
+        document.getElementById('signinForm').classList.toggle('hidden', tab !== 'signin');
+        document.getElementById('signupForm').classList.toggle('hidden', tab !== 'signup');
+      }
+      document.querySelectorAll('[data-auth-tab]').forEach((b) => b.addEventListener('click', () => switchAuthTab(b.dataset.authTab)));
+
+      function renderNavAndProfile() {
+        applyPreferences();
+        const user = getUser();
+        const realCount = loadUsers().length;
+        document.getElementById('heroRealPlayersCount').textContent = realCount;
+
+        if (!user) {
+          navAuthBtn.innerHTML = 'Sign In / Sign Up';
+          navSettingsBtn.classList.add('hidden');
+          return;
+        }
+        const av = getAvatar(user.avatarId);
+        const isVip = Boolean(user.isVip);
+        const hasFrame = isVip || (user.items || []).includes('golden_frame');
+        navAuthBtn.innerHTML = `<span class="avatar-chip ${hasFrame ? 'golden-frame' : ''}" style="background:${av.bg}">${av.emoji}</span><span>${user.username}</span>${isVip ? '<span class="vip-pill">VIP</span>' : ''}`;
+        navSettingsBtn.classList.remove('hidden');
+
+        const prev = document.getElementById('profileAvatarPreview');
+        prev.textContent = av.emoji;
+        prev.style.background = av.bg;
+        prev.classList.toggle('golden-frame', hasFrame);
+        document.getElementById('profileUsername').textContent = user.username;
+        document.getElementById('profileVipBadge').classList.toggle('hidden', !isVip);
+        document.getElementById('profileActiveTitle').textContent = user.activeTitle ? `Title: ${user.activeTitle}` : 'Title: Explorer';
+        document.getElementById('profileBioText').textContent = user.bio || 'No bio set yet.';
+        document.getElementById('profilePoints').textContent = user.points || 0;
+        document.getElementById('profileCoins').textContent = user.coins || 0;
+
+        renderAvatarGrid('profileAvatarGrid', user.avatarId, (newId) => {
+          updateUser((u) => { u.avatarId = newId; });
+          renderNavAndProfile();
+          renderRankings();
+          showToast('Avatar updated!');
+        });
+      }
+
+      function openSettingsModal() {
+        const user = getUser();
+        if (!user) { switchAuthTab('signin'); openModal('authModal'); return; }
+        document.getElementById('setDisplayName').value = user.username;
+        document.getElementById('setBio').value = user.bio || '';
+        document.getElementById('setPublicRankings').checked = user.publicRankings !== false;
+        document.getElementById('setReducedMotion').checked = Boolean(user.reducedMotion);
+
+        const titles = ['Explorer', ...(user.unlockedTitles || [])];
+        const select = document.getElementById('setTitleSelect');
+        select.innerHTML = '';
+        [...new Set(titles)].forEach((t) => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          if (user.activeTitle === t) opt.selected = true;
+          select.appendChild(opt);
+        });
+        openModal('settingsModal');
+      }
+
+      navSettingsBtn.addEventListener('click', openSettingsModal);
+      document.getElementById('openSettingsFromProfile').addEventListener('click', openSettingsModal);
+
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const displayName = document.getElementById('setDisplayName').value.trim();
+        const bio = document.getElementById('setBio').value.trim();
+        const activeTitle = document.getElementById('setTitleSelect').value;
+        const publicRankings = document.getElementById('setPublicRankings').checked;
+        const reducedMotion = document.getElementById('setReducedMotion').checked;
+
+        updateUser((u) => {
+          u.username = displayName;
+          u.bio = bio;
+          u.activeTitle = activeTitle;
+          u.publicRankings = publicRankings;
+          u.reducedMotion = reducedMotion;
+        });
+        renderNavAndProfile();
+        renderRankings();
+        closeAllModals();
+        showToast('Account settings saved!');
+      });
+
+      document.getElementById('exportSaveBtn').addEventListener('click', () => {
+        const user = getUser();
+        if (!user) return;
+        triggerDownload(`find-and-stay-${user.username}.json`, JSON.stringify(user, null, 2), 'application/json');
+        showToast('Exported your account save JSON.');
+      });
+
+      document.getElementById('resetSaveBtn').addEventListener('click', () => {
+        updateUser((u) => {
+          u.points = 0;
+          u.coins = 0;
+          u.bestScores = {};
+          u.bio = '';
+        });
+        renderNavAndProfile();
+        renderRankings();
+        renderBestBadges();
+        showToast('Reset your account scores & coins.');
+      });
+
+      function renderBestBadges() {
+        const user = getUser();
+        const bests = (user && user.bestScores) || {};
+        document.querySelectorAll('[data-best-for]').forEach((el) => {
+          const name = el.dataset.bestFor;
+          el.textContent = bests[name] ? `Best: ${bests[name]} pts` : 'Best: —';
+        });
+      }
+
+      navAuthBtn.addEventListener('click', () => {
+        if (getUser()) { renderNavAndProfile(); openModal('profileModal'); }
+        else { switchAuthTab('signin'); openModal('authModal'); }
+      });
+      document.getElementById('heroAuthBtn').addEventListener('click', () => {
+        if (getUser()) { renderNavAndProfile(); openModal('profileModal'); }
+        else { switchAuthTab('signup'); openModal('authModal'); }
+      });
+      document.getElementById('emptyRankingsAuthBtn').addEventListener('click', () => {
+        switchAuthTab('signup');
+        openModal('authModal');
+      });
+
+      document.getElementById('signupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('signupUsername').value.trim();
+        const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+        const password = document.getElementById('signupPassword').value;
+        const err = document.getElementById('signupError');
+        const users = loadUsers();
+        if (users.some((u) => u.email === email)) {
+          err.textContent = 'Email already registered.';
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        users.push({
+          username,
+          email,
+          password,
+          avatarId: selectedSignupAvatar,
+          points: 50,
+          coins: 100,
+          bestScores: {},
+          items: [],
+          unlockedTitles: ['Explorer'],
+          activeTitle: 'Explorer',
+          isVip: false,
+          publicRankings: true,
+          reducedMotion: false,
+          bio: '',
+          topGame: 'Mind Garden'
+        });
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, email);
+        renderNavAndProfile();
+        renderRankings();
+        renderBestBadges();
+        closeAllModals();
+        showToast(`Account created for ${username}!`);
+      });
+
+      document.getElementById('signinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('signinEmail').value.trim().toLowerCase();
+        const password = document.getElementById('signinPassword').value;
+        const err = document.getElementById('signinError');
+        const user = loadUsers().find((u) => u.email === email && u.password === password);
+        if (!user) {
+          err.textContent = 'Invalid email or password.';
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        localStorage.setItem(SESSION_KEY, email);
+        renderNavAndProfile();
+        renderRankings();
+        renderBestBadges();
+        closeAllModals();
+        showToast(`Signed in as ${user.username}!`);
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', () => {
+        localStorage.removeItem(SESSION_KEY);
+        renderNavAndProfile();
+        renderRankings();
+        renderBestBadges();
+        closeAllModals();
+        showToast('Signed out.');
+      });
+
+      function setupSignupAvatars() {
+        renderAvatarGrid('signupAvatarGrid', selectedSignupAvatar, (id) => {
+          selectedSignupAvatar = id;
+          setupSignupAvatars();
+        });
+      }
+
+      // ---------- Strictly Real Non-Bot Rankings ----------
+      function renderRankings() {
+        const body = document.getElementById('rankingsBody');
+        const emptyBox = document.getElementById('emptyRankingsBox');
+        const tableWrap = document.getElementById('rankingsTableWrap');
+        const sessionEmail = getSessionEmail();
+
+        const realPlayers = loadUsers()
+          .filter((u) => u.publicRankings !== false)
+          .map((u) => ({
+            email: u.email,
+            username: u.username,
+            avatarId: u.avatarId,
+            isVip: Boolean(u.isVip),
+            hasFrame: Boolean(u.isVip) || (u.items || []).includes('golden_frame'),
+            activeTitle: u.activeTitle || 'Explorer',
+            game: currentRankFilter === 'All' ? (u.topGame || 'Mind Garden') : currentRankFilter,
+            points: currentRankFilter === 'All'
+              ? (u.points || 0)
+              : ((u.bestScores && u.bestScores[currentRankFilter]) || 0),
+            isMe: u.email === sessionEmail
+          }))
+          .sort((a, b) => b.points - a.points);
+
+        if (realPlayers.length === 0) {
+          emptyBox.classList.remove('hidden');
+          tableWrap.classList.add('hidden');
+          return;
+        }
+        emptyBox.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        body.innerHTML = '';
+        realPlayers.forEach((r, i) => {
+          const av = getAvatar(r.avatarId);
+          const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+          const tr = document.createElement('tr');
+          if (r.isMe) tr.className = 'is-me';
+          tr.innerHTML = `
+            <td style="font-weight:800;">${medal}</td>
+            <td>
+              <div class="player-cell">
+                <span class="player-avatar ${r.hasFrame ? 'golden-frame' : ''}" style="background:${av.bg}">${av.emoji}</span>
+                <span>${r.username}${r.isMe ? ' (You)' : ''}</span>
+                ${r.isVip ? '<span class="vip-pill">👑 VIP</span>' : ''}
+                <span style="font-size:0.76rem;color:var(--muted);">• ${r.activeTitle}</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);">${r.game}</td>
+            <td style="text-align:right;font-weight:800;color:var(--olive);">${r.points.toLocaleString()}</td>
+          `;
+          body.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('[data-rank-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentRankFilter = tab.dataset.rankFilter;
+          document.querySelectorAll('[data-rank-filter]').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderRankings();
+        });
+      });
+
+      // ---------- Game Search & Filters ----------
+      function applyGameFilters() {
+        document.querySelectorAll('#gamesGrid .game-card').forEach((card) => {
+          const catMatch = currentGameFilter === 'all' || card.dataset.category === currentGameFilter;
+          const titleMatch = !gameSearchQuery || card.dataset.title.toLowerCase().includes(gameSearchQuery);
+          card.classList.toggle('hidden', !(catMatch && titleMatch));
+        });
+      }
+      document.querySelectorAll('[data-game-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentGameFilter = tab.dataset.gameFilter;
+          document.querySelectorAll('[data-game-filter]').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          applyGameFilters();
+        });
+      });
+      document.getElementById('gameSearch').addEventListener('input', (e) => {
+        gameSearchQuery = e.target.value.trim().toLowerCase();
+        applyGameFilters();
+      });
+
+      document.querySelectorAll('[data-store-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const f = tab.dataset.storeFilter;
+          document.querySelectorAll('[data-store-filter]').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('#store [data-store-cat]').forEach((c) => c.classList.toggle('hidden', f !== 'all' && c.dataset.storeCat !== f));
+        });
+      });
+
+      // ---------- Shop Checkout ----------
+      document.querySelectorAll('.buy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingItem = {
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: btn.dataset.price,
+            coins: Number(btn.dataset.coins),
+            points: Number(btn.dataset.points),
+            title: btn.dataset.title || ''
+          };
+          document.getElementById('checkoutItemName').textContent = pendingItem.name;
+          document.getElementById('checkoutItemPrice').textContent = `$${pendingItem.price}`;
+          openModal('checkoutModal');
+        });
+      });
+
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!pendingItem) return;
+        const user = getUser();
+        if (user) {
+          updateUser((u) => {
+            u.coins = (u.coins || 0) + pendingItem.coins;
+            u.points = (u.points || 0) + pendingItem.points;
+            u.items = u.items || [];
+            if (!u.items.includes(pendingItem.id)) u.items.push(pendingItem.id);
+            u.unlockedTitles = u.unlockedTitles || ['Explorer'];
+            if (pendingItem.id === 'premium_pass') {
+              u.isVip = true;
+              ['Grand Patron', 'Sanctuary Sovereign'].forEach((t) => { if (!u.unlockedTitles.includes(t)) u.unlockedTitles.push(t); });
+              u.activeTitle = 'Grand Patron';
+            } else if (pendingItem.title && !u.unlockedTitles.includes(pendingItem.title)) {
+              u.unlockedTitles.push(pendingItem.title);
+              u.activeTitle = pendingItem.title;
+            }
+          });
+          renderNavAndProfile();
+          renderRankings();
+          showToast(`Unlocked ${pendingItem.name}!`);
+        } else {
+          showToast('Sign in first so purchases attach to your real account.');
+        }
+        e.target.reset();
+        const cb = pendingItem.onComplete;
+        pendingItem = null;
+        closeAllModals();
+        if (typeof cb === 'function') cb();
+      });
+
+      // ---------- Launch All 12 Games ----------
+      document.querySelectorAll('#gamesGrid .game-card').forEach((card) => {
+        const launch = () => {
+          const id = card.dataset.game;
+          openModal(id);
+          if (id === 'mindGardenPage') initMindGarden();
+          if (id === 'forestQuestPage') initForestQuest(true);
+          if (id === 'wordScramblePage') initWordScramble();
+          if (id === 'campfirePage') renderCampfire();
+          if (id === 'tileSlidePage') initTileSlide();
+          if (id === 'colorMatchPage') initColorMatch();
+          if (id === 'lanternMazePage') initLanternMaze();
+        };
+        card.addEventListener('click', launch);
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); } });
+      });
+
+      // ---------- Games 1–6 ----------
+      const MG_EMOJIS = ['🌷', '🌻', '🍄', '🦋', '🌿', '🍓', '🐝', '🌼'];
+      let mgFlipped = [], mgMatched = 0, mgMoves = 0, mgLock = false, mgSeconds = 0, mgTimerId = null;
+      function initMindGarden() {
+        clearInterval(mgTimerId); mgFlipped = []; mgMatched = 0; mgMoves = 0; mgLock = false; mgSeconds = 0;
+        document.getElementById('mgMoves').textContent = '0'; document.getElementById('mgMatches').textContent = '0'; document.getElementById('mgTime').textContent = '0'; document.getElementById('mgStatus').textContent = '';
+        const deck = [...MG_EMOJIS, ...MG_EMOJIS].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('mgGrid'); grid.innerHTML = '';
+        mgTimerId = setInterval(() => { mgSeconds++; document.getElementById('mgTime').textContent = mgSeconds; }, 1000);
+        deck.forEach((emoji) => {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'memory-card'; btn.dataset.emoji = emoji; btn.textContent = '🌱';
+          btn.addEventListener('click', () => {
+            if (mgLock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+            btn.classList.add('flipped'); btn.textContent = emoji; mgFlipped.push(btn);
+            if (mgFlipped.length === 2) {
+              mgMoves++; document.getElementById('mgMoves').textContent = mgMoves;
+              const [a, b] = mgFlipped;
+              if (a.dataset.emoji === b.dataset.emoji) {
+                a.classList.add('matched'); b.classList.add('matched'); mgFlipped = []; mgMatched++; document.getElementById('mgMatches').textContent = mgMatched;
+                if (mgMatched === 8) { clearInterval(mgTimerId); const pts = Math.max(80, 220 - mgMoves * 5); awardScore('Mind Garden', pts, 25); document.getElementById('mgStatus').textContent = `Complete! +${pts} pts`; }
+              } else {
+                mgLock = true; setTimeout(() => { a.classList.remove('flipped'); b.classList.remove('flipped'); a.textContent = '🌱'; b.textContent = '🌱'; mgFlipped = []; mgLock = false; }, 600);
+              }
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+      document.getElementById('mgRestart').addEventListener('click', initMindGarden);
+
+      const FQ_LEVELS = [['P..#..A', '.#...#.', '.A.#...', '...#.#.', '#..A...', '..#..#.', 'A....#E']];
+      let fqGrid = [], fqPlayer = { r: 0, c: 0 }, fqAcornsLeft = 0, fqScore = 0;
+      function initForestQuest() {
+        fqScore = 0; fqGrid = FQ_LEVELS[0].map((row) => row.split('')); fqAcornsLeft = 0;
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { if (fqGrid[r][c] === 'P') { fqPlayer = { r, c }; fqGrid[r][c] = '.'; } if (fqGrid[r][c] === 'A') fqAcornsLeft++; }
+        document.getElementById('fqStatus').textContent = ''; renderForestQuest();
+      }
+      function renderForestQuest() {
+        document.getElementById('fqLevel').textContent = '1'; document.getElementById('fqAcorns').textContent = fqAcornsLeft; document.getElementById('fqScore').textContent = fqScore;
+        const el = document.getElementById('fqGrid'); el.innerHTML = '';
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+          const cell = document.createElement('div'); cell.className = 'forest-cell'; const v = fqGrid[r][c];
+          if (r === fqPlayer.r && c === fqPlayer.c) cell.textContent = '🧑‍🌾';
+          else if (v === '#') { cell.classList.add('wall'); cell.textContent = '🪨'; }
+          else if (v === 'A') cell.textContent = '🌰';
+          else if (v === 'E') { cell.classList.add('exit'); cell.textContent = '🏡'; }
+          el.appendChild(cell);
+        }
+      }
+      function moveForest(dr, dc) {
+        const nr = fqPlayer.r + dr, nc = fqPlayer.c + dc;
+        if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7 || fqGrid[nr][nc] === '#') return;
+        fqPlayer = { r: nr, c: nc };
+        if (fqGrid[nr][nc] === 'A') { fqGrid[nr][nc] = '.'; fqAcornsLeft--; fqScore += 25; }
+        if (fqGrid[nr][nc] === 'E' && fqAcornsLeft === 0) { fqScore += 100; awardScore('Forest Quest', fqScore, 30); document.getElementById('fqStatus').textContent = `Cabin reached! +${fqScore} pts`; }
+        renderForestQuest();
+      }
+      document.getElementById('fqRestart').addEventListener('click', initForestQuest);
+      document.querySelectorAll('.dpad button[data-dir]').forEach((b) => b.addEventListener('click', () => {
+        const d = b.dataset.dir;
+        if (d === 'up') moveForest(-1, 0); if (d === 'down') moveForest(1, 0); if (d === 'left') moveForest(0, -1); if (d === 'right') moveForest(0, 1);
+      }));
+
+      const crCanvas = document.getElementById('crCanvas'), crCtx = crCanvas.getContext('2d');
+      let crRaf = null, crRunning = false, crScore = 0, crBest = 0, crShipX = 260, crObjs = [], crTick = 0;
+      function stopCosmicRun() { crRunning = false; if (crRaf) cancelAnimationFrame(crRaf); }
+      function startCosmicRun() {
+        stopCosmicRun(); crRunning = true; crScore = 0; crShipX = 260; crObjs = []; crTick = 0;
+        document.getElementById('crScore').textContent = '0'; document.getElementById('crStatus').textContent = 'Running!';
+        const loop = () => {
+          if (!crRunning) return;
+          crTick++;
+          if (crTick % 26 === 0) crObjs.push({ x: 24 + Math.random() * 472, y: -20, vy: 3.3, type: Math.random() < 0.35 ? 'star' : 'rock' });
+          crCtx.clearRect(0, 0, 520, 300);
+          const u = getUser(); const ship = u && (u.items || []).includes('cosmic_skin') ? '🛸' : '🚀';
+          crCtx.font = '32px sans-serif'; crCtx.textAlign = 'center'; crCtx.fillText(ship, crShipX, 266);
+          for (let i = crObjs.length - 1; i >= 0; i--) {
+            const o = crObjs[i]; o.y += o.vy; crCtx.font = '26px sans-serif'; crCtx.fillText(o.type === 'star' ? '⭐' : '☄️', o.x, o.y);
+            if (Math.hypot(o.x - crShipX, o.y - 266) < 26) {
+              if (o.type === 'star') { crScore += 25; document.getElementById('crScore').textContent = crScore; crObjs.splice(i, 1); continue; }
+              stopCosmicRun(); crBest = Math.max(crBest, crScore); document.getElementById('crBest').textContent = crBest;
+              awardScore('Cosmic Run', crScore, Math.max(5, Math.floor(crScore / 10)));
+              document.getElementById('crStatus').textContent = `Game Over! Score ${crScore}`; return;
+            }
+            if (o.y > 330) { crObjs.splice(i, 1); crScore += 5; document.getElementById('crScore').textContent = crScore; }
+          }
+          crRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      document.getElementById('crStart').addEventListener('click', startCosmicRun);
+      crCanvas.addEventListener('mousemove', (e) => { if (crRunning) { const r = crCanvas.getBoundingClientRect(); crShipX = Math.max(24, Math.min(496, ((e.clientX - r.left) / r.width) * 520)); } });
+
+      const WS_WORDS = [{ word: 'GARDEN', hint: 'Botanical puzzle' }, { word: 'FOREST', hint: 'Trees & trails' }, { word: 'COSMIC', hint: 'Deep space' }, { word: 'LANTERN', hint: 'Evening light' }];
+      let wsCurrent = null, wsScore = 0, wsStreak = 0, wsTime = 30, wsTimer = null;
+      function stopWordTimer() { clearInterval(wsTimer); }
+      function nextWord() {
+        stopWordTimer(); wsCurrent = WS_WORDS[Math.floor(Math.random() * WS_WORDS.length)]; wsTime = 30;
+        document.getElementById('wsScrambled').textContent = wsCurrent.word.split('').sort(() => Math.random() - 0.5).join('');
+        document.getElementById('wsHintText').textContent = ''; document.getElementById('wsInput').value = ''; document.getElementById('wsTime').textContent = '30';
+        wsTimer = setInterval(() => { wsTime--; document.getElementById('wsTime').textContent = wsTime; if (wsTime <= 0) { stopWordTimer(); wsStreak = 0; document.getElementById('wsStreak').textContent = '0'; } }, 1000);
+      }
+      function initWordScramble() { wsScore = 0; wsStreak = 0; document.getElementById('wsScore').textContent = '0'; document.getElementById('wsStreak').textContent = '0'; nextWord(); }
+      document.getElementById('wsHintBtn').addEventListener('click', () => { if (wsCurrent) document.getElementById('wsHintText').textContent = `Hint: ${wsCurrent.hint}`; });
+      document.getElementById('wsSkipBtn').addEventListener('click', nextWord);
+      document.getElementById('wsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (wsCurrent && document.getElementById('wsInput').value.trim().toUpperCase() === wsCurrent.word) {
+          stopWordTimer(); wsStreak++; const gain = 40 + wsStreak * 10; wsScore += gain;
+          document.getElementById('wsScore').textContent = wsScore; document.getElementById('wsStreak').textContent = wsStreak;
+          awardScore('Cozy Word Scramble', wsScore, 15);
+          document.getElementById('wsStatus').textContent = `Correct! +${gain} pts`;
+          setTimeout(nextWord, 800);
+        }
+      });
+
+      const pcCanvas = document.getElementById('pcCanvas'), pcCtx = pcCanvas.getContext('2d');
+      let pcRaf = null, pcRunning = false, pcScore = 0, pcLives = 3, pcX = 260, pcItems = [], pcTick = 0;
+      function stopPondCatch() { pcRunning = false; if (pcRaf) cancelAnimationFrame(pcRaf); }
+      function startPondCatch() {
+        stopPondCatch(); pcRunning = true; pcScore = 0; pcLives = 3; pcX = 260; pcItems = []; pcTick = 0;
+        document.getElementById('pcScore').textContent = '0'; document.getElementById('pcLives').textContent = '3';
+        const loop = () => {
+          if (!pcRunning) return; pcTick++;
+          if (pcTick % 34 === 0) pcItems.push({ x: 24 + Math.random() * 472, y: -20, vy: 2.8, type: Math.random() < 0.3 ? 'rock' : 'fish' });
+          pcCtx.clearRect(0, 0, 520, 300); pcCtx.font = '38px sans-serif'; pcCtx.textAlign = 'center'; pcCtx.fillText('🧺', pcX, 272);
+          for (let i = pcItems.length - 1; i >= 0; i--) {
+            const it = pcItems[i]; it.y += it.vy; pcCtx.font = '26px sans-serif'; pcCtx.fillText(it.type === 'rock' ? '🪨' : '🐟', it.x, it.y);
+            if (Math.hypot(it.x - pcX, it.y - 272) < 32) {
+              if (it.type === 'rock') { pcLives--; document.getElementById('pcLives').textContent = pcLives; pcItems.splice(i, 1); if (pcLives <= 0) { stopPondCatch(); awardScore('Pond Catch', pcScore, 15); document.getElementById('pcStatus').textContent = `Done! ${pcScore} pts`; return; } }
+              else { pcScore += 20; document.getElementById('pcScore').textContent = pcScore; pcItems.splice(i, 1); }
+            } else if (it.y > 330) pcItems.splice(i, 1);
+          }
+          pcRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+      document.getElementById('pcStart').addEventListener('click', startPondCatch);
+      pcCanvas.addEventListener('mousemove', (e) => { if (pcRunning) { const r = pcCanvas.getBoundingClientRect(); pcX = Math.max(24, Math.min(496, ((e.clientX - r.left) / r.width) * 520)); } });
+
+      let cfWarmth = 0, cfPerClick = 1, cfPerSec = 0, cfCostB = 15, cfCostL = 30, cfCostK = 100;
+      function renderCampfire() {
+        document.getElementById('cfWarmth').textContent = Math.floor(cfWarmth); document.getElementById('cfPerClick').textContent = cfPerClick; document.getElementById('cfPerSec').textContent = cfPerSec;
+        document.getElementById('cfCostBellows').textContent = cfCostB; document.getElementById('cfCostLantern').textContent = cfCostL; document.getElementById('cfCostKettle').textContent = cfCostK;
+      }
+      document.getElementById('cfFireBtn').addEventListener('click', () => { cfWarmth += cfPerClick; renderCampfire(); });
+      document.getElementById('cfUpgBellows').addEventListener('click', () => { if (cfWarmth >= cfCostB) { cfWarmth -= cfCostB; cfPerClick++; cfCostB = Math.round(cfCostB * 1.5); renderCampfire(); } });
+      document.getElementById('cfUpgLantern').addEventListener('click', () => { if (cfWarmth >= cfCostL) { cfWarmth -= cfCostL; cfPerSec++; cfCostL = Math.round(cfCostL * 1.6); renderCampfire(); } });
+      document.getElementById('cfUpgKettle').addEventListener('click', () => { if (cfWarmth >= cfCostK) { cfWarmth -= cfCostK; cfPerSec += 5; cfCostK = Math.round(cfCostK * 1.7); renderCampfire(); } });
+      document.getElementById('cfCashOut').addEventListener('click', () => {
+        if (cfWarmth < 50) return;
+        const b = Math.floor(cfWarmth / 50); cfWarmth -= b * 50;
+        awardScore('Campfire Clicker', b * 30, b * 10);
+        document.getElementById('cfStatus').textContent = `Claimed +${b * 10} coins & +${b * 30} pts!`; renderCampfire();
+      });
+      setInterval(() => { if (cfPerSec > 0) { cfWarmth += cfPerSec; if (activeGameId === 'campfirePage') renderCampfire(); } }, 1000);
+
+      // ---------- Games 7–12 ----------
+      const MGG_PADS = [
+        { emoji: '🌷', color: '#e8b4bc' }, { emoji: '🌿', color: '#8aa364' },
+        { emoji: '☀️', color: '#e9c46a' }, { emoji: '🌙', color: '#7a8db5' }
+      ];
+      let mggSeq = [], mggInputIdx = 0, mggScore = 0, mggLocked = false;
+      const mggGrid = document.getElementById('mggPadGrid');
+      MGG_PADS.forEach((p, idx) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = p.emoji;
+        b.style.cssText = `height:96px;border-radius:18px;border:2px solid var(--sand-dark);background:${p.color};font-size:2rem;cursor:pointer;`;
+        b.addEventListener('click', () => {
+          if (mggLocked || !mggSeq.length) return;
+          if (idx === mggSeq[mggInputIdx]) {
+            mggInputIdx++;
+            if (mggInputIdx === mggSeq.length) {
+              mggScore += mggSeq.length * 25;
+              document.getElementById('mggScore').textContent = mggScore;
+              awardScore('Memory Grove', mggScore, 15);
+              setTimeout(nextMggRound, 700);
+            }
+          } else {
+            document.getElementById('mggStatus').textContent = `Missed! Final score: ${mggScore}`;
+            mggSeq = [];
+          }
+        });
+        mggGrid.appendChild(b);
+      });
+      function nextMggRound() {
+        mggLocked = true; mggInputIdx = 0; mggSeq.push(Math.floor(Math.random() * 4));
+        document.getElementById('mggRound').textContent = mggSeq.length;
+        document.getElementById('mggStatus').textContent = 'Watch the sequence...';
+        let i = 0;
+        const iv = setInterval(() => {
+          const btn = mggGrid.children[mggSeq[i]];
+          btn.style.transform = 'scale(1.08)';
+          setTimeout(() => { btn.style.transform = ''; }, 260);
+          i++;
+          if (i >= mggSeq.length) { clearInterval(iv); mggLocked = false; document.getElementById('mggStatus').textContent = 'Your turn!'; }
+        }, 520);
+      }
+      document.getElementById('mggStart').addEventListener('click', () => { mggSeq = []; mggScore = 0; document.getElementById('mggScore').textContent = '0'; nextMggRound(); });
+
+      let tsTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0], tsMoves = 0;
+      function initTileSlide() {
+        tsTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        for (let k = 0; k < 40; k++) {
+          const empty = tsTiles.indexOf(0);
+          const nbrs = [empty - 1, empty + 1, empty - 3, empty + 3].filter((n) => n >= 0 && n < 9 && !(empty % 3 === 0 && n === empty - 1) && !(empty % 3 === 2 && n === empty + 1));
+          const pick = nbrs[Math.floor(Math.random() * nbrs.length)];
+          [tsTiles[empty], tsTiles[pick]] = [tsTiles[pick], tsTiles[empty]];
+        }
+        tsMoves = 0; document.getElementById('tsStatus').textContent = 'Order 1 through 8!'; renderTileSlide();
+      }
+      function renderTileSlide() {
+        document.getElementById('tsMoves').textContent = tsMoves;
+        const g = document.getElementById('tsGrid'); g.innerHTML = '';
+        tsTiles.forEach((v, idx) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = `slide-tile ${v === 0 ? 'empty' : ''}`; b.textContent = v || '';
+          b.addEventListener('click', () => {
+            const empty = tsTiles.indexOf(0);
+            if (Math.abs(empty - idx) === 1 || Math.abs(empty - idx) === 3) {
+              [tsTiles[empty], tsTiles[idx]] = [tsTiles[idx], tsTiles[empty]];
+              tsMoves++; renderTileSlide();
+              if ([1,2,3,4,5,6,7,8,0].every((x, i) => x === tsTiles[i])) {
+                const pts = Math.max(100, 300 - tsMoves * 3);
+                awardScore('Tile Slide', pts, 30);
+                document.getElementById('tsStatus').textContent = `Solved! +${pts} pts`;
+              }
+            }
+          });
+          g.appendChild(b);
+        });
+      }
+      document.getElementById('tsShuffle').addEventListener('click', initTileSlide);
+
+      let ndAnswer = 0, ndScore = 0, ndTime = 25, ndTimer = null, ndActive = false;
+      function stopNumberDash() { ndActive = false; clearInterval(ndTimer); }
+      function nextNdProblem() {
+        const a = Math.floor(Math.random() * 15) + 2, b = Math.floor(Math.random() * 12) + 2;
+        ndAnswer = a + b; document.getElementById('ndProblem').textContent = `${a} + ${b} = ?`; document.getElementById('ndInput').value = '';
+      }
+      document.getElementById('ndStart').addEventListener('click', () => {
+        stopNumberDash(); ndActive = true; ndScore = 0; ndTime = 25;
+        document.getElementById('ndScore').textContent = '0'; document.getElementById('ndTime').textContent = '25';
+        nextNdProblem();
+        ndTimer = setInterval(() => {
+          ndTime--; document.getElementById('ndTime').textContent = ndTime;
+          if (ndTime <= 0) { stopNumberDash(); awardScore('Number Dash', ndScore, Math.max(5, Math.floor(ndScore / 10))); document.getElementById('ndStatus').textContent = `Time up! +${ndScore} pts`; }
+        }, 1000);
+      });
+      document.getElementById('ndForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!ndActive) return;
+        if (Number(document.getElementById('ndInput').value) === ndAnswer) { ndScore += 20; document.getElementById('ndScore').textContent = ndScore; nextNdProblem(); }
+      });
+
+      const CM_COLORS = [
+        { name: 'OLIVE', hex: '#596b3c' }, { name: 'CORAL', hex: '#df795e' },
+        { name: 'SKY', hex: '#4a7c9b' }, { name: 'GOLD', hex: '#c58b18' }
+      ];
+      let cmTarget = CM_COLORS[0], cmScore = 0, cmStreak = 0;
+      function initColorMatch() {
+        const word = CM_COLORS[Math.floor(Math.random() * 4)];
+        cmTarget = CM_COLORS[Math.floor(Math.random() * 4)];
+        const sw = document.getElementById('cmSwatch'); sw.textContent = word.name; sw.style.background = cmTarget.hex;
+        const ch = document.getElementById('cmChoices'); ch.innerHTML = '';
+        CM_COLORS.forEach((c) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-soft btn-sm'; b.textContent = c.name;
+          b.addEventListener('click', () => {
+            if (c.name === cmTarget.name) { cmStreak++; cmScore += 15 + cmStreak * 5; awardScore('Color Match', cmScore, 5); document.getElementById('cmStatus').textContent = 'Nice match!'; }
+            else { cmStreak = 0; document.getElementById('cmStatus').textContent = 'Oops, try again!'; }
+            document.getElementById('cmScore').textContent = cmScore; document.getElementById('cmStreak').textContent = cmStreak;
+            initColorMatch();
+          });
+          ch.appendChild(b);
+        });
+      }
+      document.getElementById('cmNew').addEventListener('click', () => { cmScore = 0; cmStreak = 0; initColorMatch(); });
+
+      const LM_MAP = [
+        'S.#...#',
+        '..#.#.#',
+        '.#..#..',
+        '.####.#',
+        '......#',
+        '.###.##',
+        '.....#G'
+      ];
+      let lmPos = { r: 0, c: 0 }, lmSteps = 0;
+      function initLanternMaze() { lmPos = { r: 0, c: 0 }; lmSteps = 0; document.getElementById('lmStatus').textContent = 'Reach the ⛩️ gate!'; renderLanternMaze(); }
+      function renderLanternMaze() {
+        document.getElementById('lmSteps').textContent = lmSteps;
+        const g = document.getElementById('lmGrid'); g.innerHTML = '';
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+          const cell = document.createElement('div'); cell.className = 'forest-cell'; const ch = LM_MAP[r][c];
+          if (r === lmPos.r && c === lmPos.c) cell.textContent = '🏮';
+          else if (ch === '#') { cell.classList.add('wall'); cell.textContent = '🌿'; }
+          else if (ch === 'G') { cell.classList.add('exit'); cell.textContent = '⛩️'; }
+          g.appendChild(cell);
+        }
+      }
+      function moveLantern(dr, dc) {
+        const nr = lmPos.r + dr, nc = lmPos.c + dc;
+        if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7 || LM_MAP[nr][nc] === '#') return;
+        lmPos = { r: nr, c: nc }; lmSteps++;
+        if (LM_MAP[nr][nc] === 'G') { const pts = Math.max(80, 240 - lmSteps * 4); awardScore('Lantern Maze', pts, 25); document.getElementById('lmStatus').textContent = `Escaped! +${pts} pts`; }
+        renderLanternMaze();
+      }
+      document.getElementById('lmReset').addEventListener('click', initLanternMaze);
+      document.querySelectorAll('[data-lm-dir]').forEach((b) => b.addEventListener('click', () => {
+        const d = b.dataset.lmDir;
+        if (d === 'up') moveLantern(-1, 0); if (d === 'down') moveLantern(1, 0); if (d === 'left') moveLantern(0, -1); if (d === 'right') moveLantern(0, 1);
+      }));
+
+      const shCanvas = document.getElementById('shCanvas'), shCtx = shCanvas.getContext('2d');
+      let shRaf = null, shRunning = false, shY = 200, shVy = 0, shScore = 0, shClouds = [], shTick = 0;
+      function stopSkyHop() { shRunning = false; if (shRaf) cancelAnimationFrame(shRaf); }
+      function hopSky() { if (shRunning) shVy = -7.2; }
+      document.getElementById('shJump').addEventListener('click', hopSky);
+      document.getElementById('shStart').addEventListener('click', () => {
+        stopSkyHop(); shRunning = true; shY = 180; shVy = 0; shScore = 0; shClouds = []; shTick = 0;
+        document.getElementById('shScore').textContent = '0';
+        const loop = () => {
+          if (!shRunning) return; shTick++; shVy += 0.34; shY += shVy;
+          if (shTick % 65 === 0) shClouds.push({ x: 540, gapY: 70 + Math.random() * 140 });
+          shCtx.clearRect(0, 0, 520, 300); shCtx.font = '30px sans-serif'; shCtx.fillText('🐦', 75, shY);
+          for (let i = shClouds.length - 1; i >= 0; i--) {
+            const cl = shClouds[i]; cl.x -= 3.2;
+            shCtx.fillStyle = '#ffffff'; shCtx.fillRect(cl.x, 0, 36, cl.gapY - 46); shCtx.fillRect(cl.x, cl.gapY + 46, 36, 300);
+            if (cl.x < 105 && cl.x + 36 > 65 && (shY < cl.gapY - 40 || shY > cl.gapY + 40)) {
+              stopSkyHop(); awardScore('Sky Hop', shScore, Math.max(5, Math.floor(shScore / 10))); document.getElementById('shStatus').textContent = `Crashed! Score ${shScore}`; return;
+            }
+            if (cl.x < -40) { shClouds.splice(i, 1); shScore += 15; document.getElementById('shScore').textContent = shScore; }
+          }
+          if (shY > 295 || shY < 5) { stopSkyHop(); awardScore('Sky Hop', shScore, Math.max(5, Math.floor(shScore / 10))); document.getElementById('shStatus').textContent = `Out of bounds! Score ${shScore}`; return; }
+          shRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (activeGameId === 'forestQuestPage') {
+          if (['ArrowUp','w','W'].includes(e.key)) moveForest(-1,0); if (['ArrowDown','s','S'].includes(e.key)) moveForest(1,0);
+          if (['ArrowLeft','a','A'].includes(e.key)) moveForest(0,-1); if (['ArrowRight','d','D'].includes(e.key)) moveForest(0,1);
+        }
+        if (activeGameId === 'lanternMazePage') {
+          if (['ArrowUp','w','W'].includes(e.key)) moveLantern(-1,0); if (['ArrowDown','s','S'].includes(e.key)) moveLantern(1,0);
+          if (['ArrowLeft','a','A'].includes(e.key)) moveLantern(0,-1); if (['ArrowRight','d','D'].includes(e.key)) moveLantern(0,1);
+        }
+        if (activeGameId === 'cosmicRunPage' && crRunning) {
+          if (e.key === 'ArrowLeft') crShipX = Math.max(24, crShipX - 24); if (e.key === 'ArrowRight') crShipX = Math.min(496, crShipX + 24);
+        }
+        if (activeGameId === 'pondCatchPage' && pcRunning) {
+          if (e.key === 'ArrowLeft') pcX = Math.max(24, pcX - 26); if (e.key === 'ArrowRight') pcX = Math.min(496, pcX + 26);
+        }
+        if (activeGameId === 'skyHopPage' && shRunning && e.code === 'Space') { e.preventDefault(); hopSky(); }
+      });
+
+      // ---------- Init ----------
+      setupSignupAvatars();
+      renderNavAndProfile();
+      renderRankings();
+      renderBestBadges();
+      renderCampfire();
+    })();
+  </script>
+</body>
+</html>
