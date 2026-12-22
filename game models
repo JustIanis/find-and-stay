@@ -1,0 +1,72 @@
+<script>
+  const GAME_MODALS = {
+    "mind garden": "mindGardenPage",
+    "forest quest": "forestQuestPage",
+    "cosmic run": "cosmicRunPage",
+  };
+
+  function closeAllGamePages() {
+    document.querySelectorAll(".game-page.active").forEach((el) => el.classList.remove("active"));
+    const fallback = document.getElementById("fallbackGameModal");
+    if (fallback) fallback.remove();
+    document.body.style.overflow = "";
+  }
+
+  function openFallbackGameModal(title, description) {
+    closeAllGamePages();
+    const modal = document.createElement("div");
+    modal.id = "fallbackGameModal";
+    modal.className = "game-page active";
+    modal.innerHTML = `
+      <div class="game-page-inner">
+        <button class="game-back" type="button">← Back to games</button>
+        <h1>${title}</h1>
+        <p>${description || "Playable build queued—add your canvas or iframe loop here."}</p>
+        <div id="miniGameMount" style="margin-top:20px;padding:20px;border-radius:16px;background:#f5f2e8;">
+          <strong>Quick Warmup:</strong> <span id="scoreReadout">0</span> pts
+          <button id="scoreBtn" class="game-start" type="button" style="border:none;cursor:pointer;margin-left:12px;">+10 Score</button>
+        </div>
+      </div>
+    `;
+    modal.querySelector(".game-back").addEventListener("click", closeAllGamePages);
+    let score = 0;
+    modal.querySelector("#scoreBtn").addEventListener("click", () => {
+      score += 10;
+      modal.querySelector("#scoreReadout").textContent = String(score);
+    });
+    document.body.appendChild(modal);
+    document.body.style.overflow = "hidden";
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".game-back")) {
+      closeAllGamePages();
+      return;
+    }
+
+    const card = event.target.closest("#games .card, .game-card, .card");
+    if (!card || card.closest(".game-page")) return;
+
+    const rawTitle = (card.dataset.game || card.querySelector("h3, h2")?.textContent || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+
+    const pageId = GAME_MODALS[rawTitle];
+    const target = pageId ? document.getElementById(pageId) : null;
+
+    event.preventDefault();
+    if (target) {
+      closeAllGamePages();
+      target.classList.add("active");
+      document.body.style.overflow = "hidden";
+    } else {
+      const desc = card.querySelector("p")?.textContent?.trim() || "";
+      openFallbackGameModal(card.querySelector("h3, h2")?.textContent?.trim() || "Game", desc);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllGamePages();
+  });
+</script>
